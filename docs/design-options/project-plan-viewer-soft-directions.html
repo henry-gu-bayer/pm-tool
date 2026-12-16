@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Plan Viewer Soft UI Directions</title>
+  <style>
+    :root {
+      --page: #f3f4f6;
+      --ink: #111827;
+      --muted: #667085;
+      --line: rgba(17, 24, 39, 0.12);
+      --line-strong: rgba(17, 24, 39, 0.18);
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --shadow: 0 22px 54px rgba(15, 23, 42, 0.12);
+      --shadow-soft: 0 12px 32px rgba(15, 23, 42, 0.09);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #f7f7f5 0%, #eef1f5 45%, #f7f8fb 100%);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.38);
+      outline-offset: 3px;
+    }
+
+    .page {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      padding: 34px 0 22px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #475467;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 12px;
+      font-size: 34px;
+      line-height: 1.08;
+      font-weight: 750;
+    }
+
+    .intro-copy {
+      max-width: 760px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #344054;
+      background: rgba(255, 255, 255, 0.74);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 650;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+
+    .jump-nav a:hover {
+      background: #ffffff;
+      border-color: var(--line-strong);
+    }
+
+    .jump-nav a:active {
+      transform: scale(0.98);
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 8px 0 26px;
+    }
+
+    .comparison-item {
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .comparison-item strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .comparison-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .direction {
+      margin: 0 0 34px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .direction-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .direction-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .direction-kicker::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    .direction h2 {
+      margin-bottom: 8px;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    .direction-description {
+      max-width: 760px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .notes-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .note {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 11px;
+      border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--line));
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--accent) 5%, white);
+    }
+
+    .note-label {
+      color: color-mix(in srgb, var(--accent) 72%, #0f172a);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .note-value {
+      color: #344054;
+      font-size: 12px;
+    }
+
+    .preview-shell {
+      padding: 10px;
+      border-radius: calc(var(--radius-xl) + 6px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.56));
+      box-shadow:
+        var(--shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        0 0 0 1px rgba(17, 24, 39, 0.08);
+      overflow: hidden;
+    }
+
+    .workspace {
+      min-height: 560px;
+      overflow: hidden;
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      border-radius: var(--radius-xl);
+      background: var(--app-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    .toprail {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 54px;
+      padding: 10px 14px;
+      color: var(--top-ink);
+      background: var(--top-bg);
+      border-bottom: 1px solid var(--top-line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      font-weight: 760;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      color: #ffffff;
+      background: var(--accent);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 8px 18px color-mix(in srgb, var(--accent) 32%, transparent);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .project-name {
+      overflow: hidden;
+      color: var(--top-muted);
+      font-size: 13px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .top-actions,
+    .toolbar-actions,
+    .segmented,
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .top-actions {
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 6px 11px;
+      border: 1px solid var(--button-line);
+      border-radius: 999px;
+      color: var(--button-ink);
+      background: var(--button-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52);
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover {
+      background: var(--button-hover);
+      border-color: var(--button-hover-line);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.primary {
+      color: #ffffff;
+      background: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 80%, black);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 10px 20px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: auto minmax(170px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--toolbar-bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .segmented {
+      width: max-content;
+      max-width: 100%;
+      padding: 3px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--segment-bg);
+    }
+
+    .segmented button {
+      flex: 0 0 auto;
+      min-height: 28px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 720;
+    }
+
+    .segmented button.active {
+      color: var(--segment-active-ink);
+      background: var(--segment-active-bg);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .search {
+      width: 100%;
+      min-height: 31px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--ink);
+      background: var(--search-bg);
+      outline: none;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 286px;
+      gap: 12px;
+      min-height: 418px;
+      padding: 12px;
+    }
+
+    .gantt-surface,
+    .side-panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--panel-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    .gantt-head {
+      display: grid;
+      grid-template-columns: 210px repeat(6, minmax(64px, 1fr));
+      min-width: 760px;
+      border-bottom: 1px solid var(--line);
+      background: var(--header-bg);
+      color: #475467;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .gantt-head span,
+    .task-row > span {
+      padding: 8px 10px;
+      border-right: 1px solid var(--line);
+    }
+
+    .gantt-head span:last-child,
+    .task-row > span:last-child {
+      border-right: 0;
+    }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: 210px repeat(6, minmax(64px, 1fr));
+      min-width: 760px;
+      min-height: 42px;
+      border-bottom: 1px solid var(--row-line);
+      color: #344054;
+      background: var(--row-bg);
+      font-size: 12px;
+    }
+
+    .task-row:nth-child(odd) {
+      background: var(--row-alt);
+    }
+
+    .task-row.group {
+      color: #1f2937;
+      background: var(--group-bg);
+      font-weight: 760;
+    }
+
+    .task-row.selected {
+      background: var(--selected-bg);
+    }
+
+    .task-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .chevron {
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    .status-pill,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      max-width: 100%;
+      min-height: 22px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 11%, white);
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .tag {
+      color: #475467;
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+    }
+
+    .timeline-cell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar {
+      position: absolute;
+      top: 13px;
+      left: var(--bar-left);
+      width: var(--bar-width);
+      height: 14px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 16%, white);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .bar::before {
+      content: "";
+      display: block;
+      width: var(--bar-progress);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .baseline {
+      position: absolute;
+      left: calc(var(--bar-left) + 5px);
+      bottom: 6px;
+      width: calc(var(--bar-width) - 9px);
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(71, 84, 103, 0.42);
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .side-header {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--header-bg);
+    }
+
+    .side-header strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .side-header span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .kpi {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--kpi-bg);
+    }
+
+    .kpi b {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .kpi span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .detail {
+      display: grid;
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      min-height: 30px;
+      color: #344054;
+      font-size: 12px;
+    }
+
+    .detail-row span:first-child {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .statusbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--status-bg);
+      font-size: 12px;
+    }
+
+    .tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .token {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #344054;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: var(--swatch);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .direction-a {
+      --accent: #2563eb;
+      --app-bg: #f6f7f9;
+      --top-bg: #101828;
+      --top-ink: #ffffff;
+      --top-muted: rgba(255, 255, 255, 0.72);
+      --top-line: rgba(255, 255, 255, 0.1);
+      --toolbar-bg: #ffffff;
+      --button-bg: rgba(255, 255, 255, 0.12);
+      --button-hover: rgba(255, 255, 255, 0.18);
+      --button-line: rgba(255, 255, 255, 0.2);
+      --button-hover-line: rgba(255, 255, 255, 0.34);
+      --button-ink: #ffffff;
+      --segment-bg: #f2f4f7;
+      --segment-active-bg: #ffffff;
+      --segment-active-ink: #111827;
+      --search-bg: #ffffff;
+      --panel-bg: #ffffff;
+      --header-bg: #f8fafc;
+      --row-bg: #ffffff;
+      --row-alt: #f7f8fa;
+      --row-line: #eaecf0;
+      --group-bg: #eef4ff;
+      --selected-bg: #fff7d6;
+      --tag-bg: #f8fafc;
+      --kpi-bg: #ffffff;
+      --status-bg: #fbfcfe;
+    }
+
+    .direction-b {
+      --accent: #0f766e;
+      --app-bg: linear-gradient(135deg, #eef7f6 0%, #f7f8fb 52%, #eef3f8 100%);
+      --top-bg: rgba(255, 255, 255, 0.7);
+      --top-ink: #0f172a;
+      --top-muted: #667085;
+      --top-line: rgba(15, 23, 42, 0.08);
+      --toolbar-bg: rgba(255, 255, 255, 0.62);
+      --button-bg: #ffffff;
+      --button-hover: #f2fbf9;
+      --button-line: rgba(15, 118, 110, 0.18);
+      --button-hover-line: rgba(15, 118, 110, 0.34);
+      --button-ink: #0f172a;
+      --segment-bg: rgba(255, 255, 255, 0.68);
+      --segment-active-bg: #e6f4f1;
+      --segment-active-ink: #0f766e;
+      --search-bg: rgba(255, 255, 255, 0.78);
+      --panel-bg: rgba(255, 255, 255, 0.72);
+      --header-bg: rgba(240, 249, 247, 0.78);
+      --row-bg: rgba(255, 255, 255, 0.72);
+      --row-alt: rgba(244, 251, 249, 0.72);
+      --row-line: rgba(15, 23, 42, 0.08);
+      --group-bg: rgba(226, 244, 240, 0.78);
+      --selected-bg: #fff4c7;
+      --tag-bg: rgba(255, 255, 255, 0.7);
+      --kpi-bg: rgba(255, 255, 255, 0.62);
+      --status-bg: rgba(255, 255, 255, 0.56);
+    }
+
+    .direction-b .workspace,
+    .direction-b .toprail,
+    .direction-b .toolbar,
+    .direction-b .gantt-surface,
+    .direction-b .side-panel {
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    .direction-c {
+      --accent: #7c3aed;
+      --app-bg: #f7f6fb;
+      --top-bg: #ffffff;
+      --top-ink: #111827;
+      --top-muted: #667085;
+      --top-line: rgba(124, 58, 237, 0.16);
+      --toolbar-bg: #f5f3ff;
+      --button-bg: #ffffff;
+      --button-hover: #f2ecff;
+      --button-line: rgba(124, 58, 237, 0.18);
+      --button-hover-line: rgba(124, 58, 237, 0.38);
+      --button-ink: #344054;
+      --segment-bg: #ffffff;
+      --segment-active-bg: #ede9fe;
+      --segment-active-ink: #6d28d9;
+      --search-bg: #ffffff;
+      --panel-bg: #ffffff;
+      --header-bg: #faf8ff;
+      --row-bg: #ffffff;
+      --row-alt: #fafaff;
+      --row-line: #eee9fb;
+      --group-bg: #f2ecff;
+      --selected-bg: #fff4c7;
+      --tag-bg: #faf8ff;
+      --kpi-bg: #fbfaff;
+      --status-bg: #fdfcff;
+    }
+
+    .direction-d {
+      --accent: #d97706;
+      --app-bg: #f6f7f8;
+      --top-bg: #26313f;
+      --top-ink: #ffffff;
+      --top-muted: rgba(255, 255, 255, 0.7);
+      --top-line: rgba(255, 255, 255, 0.12);
+      --toolbar-bg: #ffffff;
+      --button-bg: rgba(255, 255, 255, 0.1);
+      --button-hover: rgba(255, 255, 255, 0.18);
+      --button-line: rgba(255, 255, 255, 0.2);
+      --button-hover-line: rgba(255, 255, 255, 0.36);
+      --button-ink: #ffffff;
+      --segment-bg: #f5f5f4;
+      --segment-active-bg: #fff7ed;
+      --segment-active-ink: #b45309;
+      --search-bg: #ffffff;
+      --panel-bg: #ffffff;
+      --header-bg: #fffaf2;
+      --row-bg: #ffffff;
+      --row-alt: #f9fafb;
+      --row-line: #eceff3;
+      --group-bg: #fff6e7;
+      --selected-bg: #fff2b8;
+      --tag-bg: #fffaf2;
+      --kpi-bg: #ffffff;
+      --status-bg: #fbfcfd;
+    }
+
+    .direction-d .workspace {
+      background-image:
+        linear-gradient(rgba(38, 49, 63, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 49, 63, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-color: #f6f7f8;
+    }
+
+    .footer-note {
+      padding: 8px 0 26px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1120px) {
+      .comparison {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .direction-header,
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 16px;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+      }
+
+      .jump-nav {
+        justify-content: flex-start;
+      }
+
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .direction {
+        padding: 16px;
+        border-radius: 20px;
+      }
+
+      .direction-header {
+        gap: 14px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .toprail,
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .top-actions,
+      .toolbar-actions {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .workspace {
+        min-height: 700px;
+      }
+
+      .preview-shell {
+        padding: 6px;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(4, minmax(96px, 1fr));
+        overflow-x: auto;
+      }
+
+      .statusbar {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --line: rgba(17, 24, 39, 0.28);
+        --line-strong: rgba(17, 24, 39, 0.42);
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .direction,
+      .preview-shell,
+      .direction-b .workspace,
+      .direction-b .toprail,
+      .direction-b .toolbar,
+      .direction-b .gantt-surface,
+      .direction-b .side-panel {
+        background: #ffffff;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div>
+        <p class="eyebrow">Static design samples, no app code changed</p>
+        <h1>Project Plan Viewer UI directions with a softer enterprise workspace language.</h1>
+        <p class="intro-copy">Each option keeps the existing product shape: top file actions, view switcher, search and filters, Gantt-first workspace, task details, baseline context, and compact project health signals.</p>
+      </div>
+      <nav class="jump-nav" aria-label="Design direction links">
+        <a href="#direction-a">A. Silver Control</a>
+        <a href="#direction-b">B. Frosted Ops</a>
+        <a href="#direction-c">C. Portfolio Soft</a>
+        <a href="#direction-d">D. Cutover Focus</a>
+      </nav>
+    </header>
+
+    <section class="comparison" aria-label="Direction comparison">
+      <div class="comparison-item">
+        <strong>A. Silver Control</strong>
+        <span>Closest to the current enterprise tool, but calmer and more premium.</span>
+      </div>
+      <div class="comparison-item">
+        <strong>B. Frosted Ops</strong>
+        <span>More translucent, lighter, and modern for executive demos.</span>
+      </div>
+      <div class="comparison-item">
+        <strong>C. Portfolio Soft</strong>
+        <span>Best when product, site, owner, and portfolio grouping matter most.</span>
+      </div>
+      <div class="comparison-item">
+        <strong>D. Cutover Focus</strong>
+        <span>Best for runbooks, cutover plans, and risk-first execution windows.</span>
+      </div>
+    </section>
+
+    <section class="direction direction-a" id="direction-a" style="--swatch:#2563eb">
+      <div class="direction-header">
+        <div>
+          <div class="direction-kicker">Direction A</div>
+          <h2>Silver Control Room</h2>
+          <p class="direction-description">A dense Microsoft Project-adjacent workspace with a deep navy top rail, white data surfaces, cobalt actions, sharper grid lines, and softer rounded geometry. This is the safest visual upgrade because it preserves current user expectations.</p>
+          <div class="tokens" aria-label="Visual tokens">
+            <span class="token"><span class="swatch"></span>Cobalt primary</span>
+            <span class="token"><span class="swatch" style="--swatch:#101828"></span>Deep top rail</span>
+            <span class="token"><span class="swatch" style="--swatch:#fff7d6"></span>Selected row</span>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <div class="note"><span class="note-label">Primary action</span><span class="note-value">Open CSV and continue planning.</span></div>
+          <div class="note"><span class="note-label">Focal point</span><span class="note-value">Gantt grid alignment and progress clarity.</span></div>
+          <div class="note"><span class="note-label">Best fit</span><span class="note-value">Daily PM use, large plans, lowest adoption risk.</span></div>
+        </div>
+      </div>
+      <div class="preview-shell">
+        <div class="workspace">
+          <div class="toprail">
+            <div class="brand"><span class="brand-mark">P</span><span>Project Plan</span></div>
+            <div class="project-name">EMEA Wave 1 Cutover Plan.csv</div>
+            <div class="top-actions">
+              <button class="btn">Open</button>
+              <button class="btn">New Template</button>
+              <button class="btn">Refresh</button>
+              <button class="btn primary">Save</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="segmented">
+              <button class="active">Gantt</button><button>Table</button><button>Board</button><button>Timeline</button><button>Calendar</button><button>Dashboard</button>
+            </div>
+            <input class="search" aria-label="Search tasks" value="site: Madrid">
+            <div class="toolbar-actions"><button class="btn">Filter 2</button><button class="btn">Settings</button><button class="btn primary">Add Task</button></div>
+          </div>
+          <div class="main-grid">
+            <div class="gantt-surface">
+              <div class="gantt-head"><span>Task</span><span>Status</span><span>Owner</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+              <div class="task-row group"><span class="task-name"><b class="chevron">-</b> 1. Deployment Readiness</span><span><b class="status-pill">In Progress</b></span><span>Team A</span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:12%;--bar-width:74%;--bar-progress:62%"></i><i class="baseline"></i></span><span></span><span></span></div>
+              <div class="task-row"><span class="task-name">&nbsp;&nbsp;Data migration rehearsal</span><span><b class="status-pill">Done</b></span><span>Avery</span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:8%;--bar-width:54%;--bar-progress:100%"></i></span><span></span><span></span></div>
+              <div class="task-row selected"><span class="task-name">&nbsp;&nbsp;Regional signoff package</span><span><b class="status-pill">Blocked</b></span><span>Jordan</span><span></span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:18%;--bar-width:70%;--bar-progress:35%"></i><i class="baseline"></i></span><span></span></div>
+              <div class="task-row group"><span class="task-name"><b class="chevron">-</b> 2. Cutover Execution</span><span><b class="status-pill">Not Started</b></span><span>PMO</span><span></span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:32%;--bar-width:62%;--bar-progress:0%"></i></span><span></span></div>
+              <div class="task-row"><span class="task-name">&nbsp;&nbsp;Go live checkpoint</span><span><b class="tag">Milestone</b></span><span>Lee</span><span></span><span></span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:42%;--bar-width:14px;--bar-progress:100%"></i></span></div>
+            </div>
+            <aside class="side-panel">
+              <div class="side-header"><strong>Task Details</strong><span>Regional signoff package</span></div>
+              <div class="kpis"><div class="kpi"><b>62%</b><span>Complete</span></div><div class="kpi"><b>4</b><span>Blocked</span></div><div class="kpi"><b>11d</b><span>Remaining</span></div><div class="kpi"><b>2</b><span>Sites</span></div></div>
+              <div class="detail"><div class="detail-row"><span>Owner</span><strong>Jordan</strong></div><div class="detail-row"><span>Product</span><strong>Expense</strong></div><div class="detail-row"><span>Site</span><strong>Madrid</strong></div><div class="detail-row"><span>Notes</span><strong>Waiting for finance signoff.</strong></div></div>
+            </aside>
+          </div>
+          <div class="statusbar"><span>Tasks: 48 | Completed: 21 | Visible: 32</span><span>Version 20260809 | GitHub</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="direction direction-b" id="direction-b" style="--swatch:#0f766e">
+      <div class="direction-header">
+        <div>
+          <div class="direction-kicker">Direction B</div>
+          <h2>Frosted Operations Desk</h2>
+          <p class="direction-description">A lighter, more presentation-friendly style with soft translucent chrome, quiet teal accents, and layered bezels. It feels modern without turning every surface into glass, and works well when the tool is shown in steering committee meetings.</p>
+          <div class="tokens" aria-label="Visual tokens">
+            <span class="token"><span class="swatch"></span>Teal operating accent</span>
+            <span class="token"><span class="swatch" style="--swatch:#eef7f6"></span>Frosted canvas</span>
+            <span class="token"><span class="swatch" style="--swatch:#475467"></span>Slate labels</span>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <div class="note"><span class="note-label">Primary action</span><span class="note-value">Open CSV, then review project state.</span></div>
+          <div class="note"><span class="note-label">Focal point</span><span class="note-value">Clean progress bars inside a soft glass workspace.</span></div>
+          <div class="note"><span class="note-label">Best fit</span><span class="note-value">Executive demos, read-only reviews, cleaner visual tone.</span></div>
+        </div>
+      </div>
+      <div class="preview-shell">
+        <div class="workspace">
+          <div class="toprail">
+            <div class="brand"><span class="brand-mark">P</span><span>Project Plan</span></div>
+            <div class="project-name">Portfolio Review - Q3 Programs.csv</div>
+            <div class="top-actions">
+              <button class="btn">Open</button><button class="btn">Template</button><button class="btn primary">Save</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="segmented"><button class="active">Gantt</button><button>Table</button><button>Calendar</button><button>Dashboard</button></div>
+            <input class="search" aria-label="Search tasks" value="owner: Maya">
+            <div class="toolbar-actions"><button class="btn">Baseline</button><button class="btn">Fit</button><button class="btn primary">Today</button></div>
+          </div>
+          <div class="main-grid">
+            <div class="gantt-surface">
+              <div class="gantt-head"><span>Workstream</span><span>Health</span><span>Owner</span><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+              <div class="task-row group"><span class="task-name"><b class="chevron">-</b> Customer Migration</span><span><b class="status-pill">On Track</b></span><span>Maya</span><span class="timeline-cell"><i class="bar" style="--bar-left:18%;--bar-width:70%;--bar-progress:74%"></i><i class="baseline"></i></span><span></span><span></span><span></span></div>
+              <div class="task-row"><span class="task-name">&nbsp;&nbsp;Pilot cohort validation</span><span><b class="status-pill">Done</b></span><span>Riley</span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:10%;--bar-width:72%;--bar-progress:100%"></i></span><span></span><span></span></div>
+              <div class="task-row selected"><span class="task-name">&nbsp;&nbsp;Exception review</span><span><b class="status-pill">In Review</b></span><span>Chen</span><span></span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:16%;--bar-width:60%;--bar-progress:48%"></i></span><span></span></div>
+              <div class="task-row"><span class="task-name">&nbsp;&nbsp;Launch approval</span><span><b class="tag">Milestone</b></span><span>Maya</span><span></span><span></span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:36%;--bar-width:14px;--bar-progress:100%"></i></span></div>
+            </div>
+            <aside class="side-panel">
+              <div class="side-header"><strong>Review Snapshot</strong><span>Frosted hierarchy keeps the data calm.</span></div>
+              <div class="kpis"><div class="kpi"><b>74%</b><span>Weighted</span></div><div class="kpi"><b>3</b><span>Risks</span></div><div class="kpi"><b>8</b><span>Owners</span></div><div class="kpi"><b>1</b><span>Late</span></div></div>
+              <div class="detail"><div class="detail-row"><span>Focus</span><strong>Exception review</strong></div><div class="detail-row"><span>Product</span><strong>Billing</strong></div><div class="detail-row"><span>Site</span><strong>London</strong></div><div class="detail-row"><span>Notes</span><strong>Confirm two open cases.</strong></div></div>
+            </aside>
+          </div>
+          <div class="statusbar"><span>Frosted but still operational</span><span>Show Baseline: On | Scale: 42%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="direction direction-c" id="direction-c" style="--swatch:#7c3aed">
+      <div class="direction-header">
+        <div>
+          <div class="direction-kicker">Direction C</div>
+          <h2>Portfolio Soft Board</h2>
+          <p class="direction-description">A portfolio-management direction that makes product, site, owner, and grouping more visible. The purple accent is used sparingly for hierarchy, while the table and Gantt stay clean enough for long plans.</p>
+          <div class="tokens" aria-label="Visual tokens">
+            <span class="token"><span class="swatch"></span>Portfolio accent</span>
+            <span class="token"><span class="swatch" style="--swatch:#f5f3ff"></span>Soft command strip</span>
+            <span class="token"><span class="swatch" style="--swatch:#ede9fe"></span>Group rows</span>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <div class="note"><span class="note-label">Primary action</span><span class="note-value">Filter by Product, Site, Owner, then plan.</span></div>
+          <div class="note"><span class="note-label">Focal point</span><span class="note-value">Ownership and portfolio grouping next to schedule.</span></div>
+          <div class="note"><span class="note-label">Best fit</span><span class="note-value">Multi-product programs and resource-heavy plans.</span></div>
+        </div>
+      </div>
+      <div class="preview-shell">
+        <div class="workspace">
+          <div class="toprail">
+            <div class="brand"><span class="brand-mark">P</span><span>Project Plan</span></div>
+            <div class="project-name">Global Product Enablement.csv</div>
+            <div class="top-actions"><button class="btn">Open</button><button class="btn">Refresh</button><button class="btn primary">Save As</button></div>
+          </div>
+          <div class="toolbar">
+            <div class="segmented"><button class="active">Gantt</button><button>Board</button><button>Dashboard</button><button>Table</button></div>
+            <input class="search" aria-label="Search tasks" value="product: Payments">
+            <div class="toolbar-actions"><button class="btn">Site 3</button><button class="btn">Product 2</button><button class="btn primary">Add Task</button></div>
+          </div>
+          <div class="main-grid">
+            <div class="gantt-surface">
+              <div class="gantt-head"><span>Task</span><span>Product</span><span>Site</span><span>Phase 1</span><span>Phase 2</span><span>Phase 3</span><span>Phase 4</span></div>
+              <div class="task-row group"><span class="task-name"><b class="chevron">-</b> Payments Readiness</span><span><b class="tag">Payments</b></span><span>All</span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:4%;--bar-width:82%;--bar-progress:58%"></i></span><span></span><span></span></div>
+              <div class="task-row selected"><span class="task-name">&nbsp;&nbsp;Gateway certification</span><span><b class="tag">Payments</b></span><span>NYC</span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:20%;--bar-width:68%;--bar-progress:45%"></i><i class="baseline"></i></span><span></span><span></span></div>
+              <div class="task-row"><span class="task-name">&nbsp;&nbsp;Merchant file validation</span><span><b class="tag">Payments</b></span><span>Paris</span><span></span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:10%;--bar-width:66%;--bar-progress:22%"></i></span><span></span></div>
+              <div class="task-row group"><span class="task-name"><b class="chevron">-</b> Support Enablement</span><span><b class="tag">Service</b></span><span>All</span><span></span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:8%;--bar-width:78%;--bar-progress:12%"></i></span><span></span></div>
+            </div>
+            <aside class="side-panel">
+              <div class="side-header"><strong>Portfolio Context</strong><span>Task detail emphasizes ownership.</span></div>
+              <div class="kpis"><div class="kpi"><b>5</b><span>Products</span></div><div class="kpi"><b>9</b><span>Sites</span></div><div class="kpi"><b>14</b><span>Owners</span></div><div class="kpi"><b>58%</b><span>Ready</span></div></div>
+              <div class="detail"><div class="detail-row"><span>Owner</span><strong>Priya</strong></div><div class="detail-row"><span>Product</span><strong>Payments</strong></div><div class="detail-row"><span>Site</span><strong>NYC</strong></div><div class="detail-row"><span>Notes</span><strong>Certification window moved.</strong></div></div>
+            </aside>
+          </div>
+          <div class="statusbar"><span>Filters: Product, Site, Owner</span><span>Visible: 18 of 64</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="direction direction-d" id="direction-d" style="--swatch:#d97706">
+      <div class="direction-header">
+        <div>
+          <div class="direction-kicker">Direction D</div>
+          <h2>Cutover Focus Console</h2>
+          <p class="direction-description">A risk-first execution style for cutover plans. The warmer amber accent highlights checkpoint pressure, the subtle blueprint grid supports operational scanning, and the layout makes dates, blockers, and notes feel immediate.</p>
+          <div class="tokens" aria-label="Visual tokens">
+            <span class="token"><span class="swatch"></span>Checkpoint amber</span>
+            <span class="token"><span class="swatch" style="--swatch:#26313f"></span>Graphite rail</span>
+            <span class="token"><span class="swatch" style="--swatch:#fff6e7"></span>Execution groups</span>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <div class="note"><span class="note-label">Primary action</span><span class="note-value">Review blockers and update cutover dates.</span></div>
+          <div class="note"><span class="note-label">Focal point</span><span class="note-value">Task timing, open issues, and execution notes.</span></div>
+          <div class="note"><span class="note-label">Best fit</span><span class="note-value">Cutover templates, go-live rooms, time-boxed plans.</span></div>
+        </div>
+      </div>
+      <div class="preview-shell">
+        <div class="workspace">
+          <div class="toprail">
+            <div class="brand"><span class="brand-mark">P</span><span>Project Plan</span></div>
+            <div class="project-name">CutoverPlan_Template.csv</div>
+            <div class="top-actions"><button class="btn">Open</button><button class="btn">Refresh</button><button class="btn primary">Save</button></div>
+          </div>
+          <div class="toolbar">
+            <div class="segmented"><button class="active">Gantt</button><button>Calendar</button><button>Board</button><button>Dashboard</button></div>
+            <input class="search" aria-label="Search tasks" value="blocked OR milestone">
+            <div class="toolbar-actions"><button class="btn">End Date</button><button class="btn">Fit</button><button class="btn primary">Today</button></div>
+          </div>
+          <div class="main-grid">
+            <div class="gantt-surface">
+              <div class="gantt-head"><span>Cutover Task</span><span>Status</span><span>Resource</span><span>T-3</span><span>T-2</span><span>T-1</span><span>Go Live</span></div>
+              <div class="task-row group"><span class="task-name"><b class="chevron">-</b> Final Freeze</span><span><b class="status-pill">In Progress</b></span><span>War Room</span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:12%;--bar-width:74%;--bar-progress:66%"></i></span><span></span><span></span></div>
+              <div class="task-row"><span class="task-name">&nbsp;&nbsp;Freeze confirmation</span><span><b class="status-pill">Done</b></span><span>Ops</span><span class="timeline-cell"><i class="bar" style="--bar-left:34%;--bar-width:54%;--bar-progress:100%"></i></span><span></span><span></span><span></span></div>
+              <div class="task-row selected"><span class="task-name">&nbsp;&nbsp;Rollback readiness</span><span><b class="status-pill">Blocked</b></span><span>SRE</span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:20%;--bar-width:64%;--bar-progress:28%"></i><i class="baseline"></i></span><span></span><span></span></div>
+              <div class="task-row"><span class="task-name">&nbsp;&nbsp;Go-live checkpoint</span><span><b class="tag">Milestone</b></span><span>PMO</span><span></span><span></span><span></span><span class="timeline-cell"><i class="bar" style="--bar-left:44%;--bar-width:14px;--bar-progress:100%"></i></span></div>
+            </div>
+            <aside class="side-panel">
+              <div class="side-header"><strong>Execution Detail</strong><span>Rollback readiness</span></div>
+              <div class="kpis"><div class="kpi"><b>28%</b><span>Ready</span></div><div class="kpi"><b>2</b><span>Blockers</span></div><div class="kpi"><b>T-2</b><span>Window</span></div><div class="kpi"><b>1</b><span>Owner</span></div></div>
+              <div class="detail"><div class="detail-row"><span>Resource</span><strong>SRE</strong></div><div class="detail-row"><span>Product</span><strong>Expense</strong></div><div class="detail-row"><span>Site</span><strong>Singapore</strong></div><div class="detail-row"><span>Notes</span><strong>Rollback script awaiting approval.</strong></div></div>
+            </aside>
+          </div>
+          <div class="statusbar"><span>Cutover window: T-3 to Go Live</span><span>Blocked: 2 | Milestones: 4</span></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">These are static visual alternatives only. They do not load CSV files, save data, or change the production project viewer.</p>
+  </main>
+</body>
+</html>

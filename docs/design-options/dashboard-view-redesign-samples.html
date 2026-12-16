@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Plan Viewer Dashboard Redesign Samples</title>
+  <style>
+    :root {
+      --page: #f4f6f8;
+      --ink: #101828;
+      --muted: #667085;
+      --line: rgba(16, 24, 40, 0.12);
+      --line-strong: rgba(16, 24, 40, 0.2);
+      --surface: #ffffff;
+      --shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08), transparent 32%),
+        linear-gradient(180deg, #fafafa 0%, var(--page) 100%);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.35);
+      outline-offset: 3px;
+    }
+
+    .page {
+      width: min(1500px, 100%);
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      padding: 24px 0 22px;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #475467;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin-bottom: 10px;
+      font-size: 34px;
+      line-height: 1.08;
+      font-weight: 760;
+    }
+
+    .intro-copy {
+      max-width: 860px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #344054;
+      background: rgba(255, 255, 255, 0.76);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 720;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .jump-nav a:hover {
+      border-color: var(--line-strong);
+      background: #ffffff;
+    }
+
+    .sample {
+      margin: 0 0 34px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .sample-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 410px);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    .sample h2 {
+      margin-bottom: 8px;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    .sample-description {
+      max-width: 820px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .notes {
+      display: grid;
+      gap: 8px;
+    }
+
+    .note {
+      display: grid;
+      grid-template-columns: 106px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 11px;
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--accent) 5%, white);
+    }
+
+    .note-label {
+      color: color-mix(in srgb, var(--accent) 72%, #111827);
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .note-value {
+      color: #344054;
+      font-size: 12px;
+    }
+
+    .preview-shell {
+      padding: 10px;
+      border-radius: calc(var(--radius-xl) + 6px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.58));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        0 0 0 1px rgba(16, 24, 40, 0.08);
+    }
+
+    .dashboard-app {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 780px;
+      overflow: hidden;
+      border: 1px solid rgba(16, 24, 40, 0.1);
+      border-radius: var(--radius-xl);
+      background: var(--app-bg);
+    }
+
+    .sidebar {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 20px;
+      padding: 18px 14px;
+      color: var(--sidebar-ink);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--sidebar-line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 3px 5px 12px;
+      border-bottom: 1px solid var(--sidebar-line);
+      font-weight: 780;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      color: #ffffff;
+      background: var(--accent);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 12px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .nav-list {
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--sidebar-muted);
+      font-size: 13px;
+      font-weight: 720;
+    }
+
+    .nav-item.active {
+      color: var(--sidebar-active-ink);
+      background: var(--sidebar-active-bg);
+    }
+
+    .nav-count {
+      color: inherit;
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    .user-card {
+      display: grid;
+      gap: 4px;
+      padding: 11px;
+      border: 1px solid var(--sidebar-line);
+      border-radius: 14px;
+      background: var(--sidebar-card);
+      font-size: 12px;
+    }
+
+    .user-card strong {
+      color: var(--sidebar-ink);
+    }
+
+    .user-card span {
+      color: var(--sidebar-muted);
+    }
+
+    .dashboard-main {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      min-width: 0;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 64px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--topbar-bg);
+    }
+
+    .search {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--search-bg);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .icon-btn,
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      border-radius: 999px;
+      font-weight: 760;
+    }
+
+    .icon-btn {
+      width: 36px;
+      border: 1px solid var(--line);
+      color: #344054;
+      background: var(--surface);
+    }
+
+    .primary-btn {
+      padding: 7px 13px;
+      color: #ffffff;
+      background: var(--accent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 22px color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+
+    .content {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      min-width: 0;
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .hero-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .hero-row h3 {
+      margin: 0 0 5px;
+      font-size: 22px;
+      line-height: 1.16;
+    }
+
+    .hero-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .range-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #344054;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-card,
+    .panel,
+    .activity-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--panel-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .kpi-card {
+      display: grid;
+      gap: 7px;
+      min-height: 112px;
+      padding: 13px;
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 830;
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      color: var(--ink);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .kpi-note {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 640;
+    }
+
+    .delta {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      max-width: 100%;
+      min-height: 22px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: var(--delta-ink);
+      background: var(--delta-bg);
+      font-size: 11px;
+      font-weight: 820;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.75fr);
+      gap: 14px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .panel {
+      padding: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .panel h4 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .panel-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 640;
+    }
+
+    .chart {
+      position: relative;
+      min-height: 250px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background:
+        linear-gradient(var(--chart-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px),
+        var(--chart-bg);
+      background-size: 100% 50px, 90px 100%, auto;
+    }
+
+    .chart svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .chart-labels {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      left: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .bars {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 236px;
+      padding: 20px 16px 32px;
+    }
+
+    .bar-col {
+      display: grid;
+      align-content: end;
+      justify-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 760;
+    }
+
+    .bar-stack {
+      display: grid;
+      align-content: end;
+      width: 100%;
+      max-width: 28px;
+      height: var(--h);
+      overflow: hidden;
+      border-radius: 999px 999px 6px 6px;
+      background: color-mix(in srgb, var(--accent) 13%, white);
+    }
+
+    .bar-fill {
+      width: 100%;
+      height: var(--p);
+      background: var(--accent);
+    }
+
+    .donut-wrap {
+      display: grid;
+      grid-template-columns: 156px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      min-height: 250px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--chart-bg);
+    }
+
+    .donut {
+      width: 148px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--panel-bg) 0 48%, transparent 49%),
+        conic-gradient(#16a34a 0 42%, #2563eb 42% 66%, #f59e0b 66% 78%, #dc2626 78% 88%, #94a3b8 88% 100%);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .legend {
+      display: grid;
+      gap: 9px;
+    }
+
+    .legend-row,
+    .activity-row,
+    .resource-row,
+    .risk-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 9px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .legend-row {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--dot);
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .risk-row,
+    .activity-row,
+    .resource-row {
+      min-height: 46px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--row-bg);
+    }
+
+    .row-title {
+      overflow: hidden;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 760;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row-meta {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 620;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .due {
+      color: var(--due-ink);
+      font-size: 12px;
+      font-weight: 820;
+      white-space: nowrap;
+    }
+
+    .resource-meter {
+      grid-column: 1 / -1;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 10%, white);
+    }
+
+    .resource-meter span {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .theme-a {
+      --accent: #2563eb;
+      --app-bg: #f6f7f9;
+      --sidebar-bg: #101828;
+      --sidebar-ink: #ffffff;
+      --sidebar-muted: rgba(255, 255, 255, 0.68);
+      --sidebar-line: rgba(255, 255, 255, 0.12);
+      --sidebar-active-bg: rgba(37, 99, 235, 0.28);
+      --sidebar-active-ink: #ffffff;
+      --sidebar-card: rgba(255, 255, 255, 0.08);
+      --topbar-bg: #ffffff;
+      --search-bg: #f8fafc;
+      --panel-bg: #ffffff;
+      --row-bg: #ffffff;
+      --chart-bg: #fbfcff;
+      --chart-grid: rgba(37, 99, 235, 0.08);
+      --delta-ink: #065f46;
+      --delta-bg: #d1fae5;
+      --due-ink: #b42318;
+    }
+
+    .theme-b {
+      --accent: #0f766e;
+      --app-bg: linear-gradient(135deg, #eef7f6 0%, #f8fafc 54%, #eef4f7 100%);
+      --sidebar-bg: rgba(255, 255, 255, 0.72);
+      --sidebar-ink: #0f172a;
+      --sidebar-muted: #667085;
+      --sidebar-line: rgba(15, 23, 42, 0.08);
+      --sidebar-active-bg: #dff4ef;
+      --sidebar-active-ink: #0f766e;
+      --sidebar-card: rgba(255, 255, 255, 0.62);
+      --topbar-bg: rgba(255, 255, 255, 0.68);
+      --search-bg: rgba(255, 255, 255, 0.74);
+      --panel-bg: rgba(255, 255, 255, 0.72);
+      --row-bg: rgba(255, 255, 255, 0.68);
+      --chart-bg: rgba(255, 255, 255, 0.58);
+      --chart-grid: rgba(15, 118, 110, 0.08);
+      --delta-ink: #0f766e;
+      --delta-bg: #dff4ef;
+      --due-ink: #b45309;
+    }
+
+    .theme-b .sidebar,
+    .theme-b .topbar,
+    .theme-b .panel,
+    .theme-b .kpi-card,
+    .theme-b .activity-card {
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    .theme-c {
+      --accent: #d97706;
+      --app-bg: #f7f7f6;
+      --sidebar-bg: #28313d;
+      --sidebar-ink: #ffffff;
+      --sidebar-muted: rgba(255, 255, 255, 0.68);
+      --sidebar-line: rgba(255, 255, 255, 0.12);
+      --sidebar-active-bg: rgba(217, 119, 6, 0.28);
+      --sidebar-active-ink: #ffffff;
+      --sidebar-card: rgba(255, 255, 255, 0.08);
+      --topbar-bg: #ffffff;
+      --search-bg: #fafafa;
+      --panel-bg: #ffffff;
+      --row-bg: #ffffff;
+      --chart-bg: #fffaf2;
+      --chart-grid: rgba(217, 119, 6, 0.1);
+      --delta-ink: #b45309;
+      --delta-bg: #ffedd5;
+      --due-ink: #b42318;
+    }
+
+    .theme-c .dashboard-app {
+      background-image:
+        linear-gradient(rgba(40, 49, 61, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(40, 49, 61, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-color: #f7f7f6;
+    }
+
+    @media (max-width: 1180px) {
+      .sample-header,
+      .charts-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .dashboard-app {
+        grid-template-columns: 72px minmax(0, 1fr);
+      }
+
+      .brand span:last-child,
+      .nav-item span:first-child,
+      .user-card {
+        display: none;
+      }
+
+      .nav-item {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 16px;
+      }
+
+      .intro,
+      .topbar,
+      .hero-row {
+        grid-template-columns: 1fr;
+      }
+
+      .jump-nav {
+        justify-content: flex-start;
+      }
+
+      .sample {
+        padding: 16px;
+      }
+
+      .dashboard-app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(5, minmax(130px, 1fr));
+        overflow-x: auto;
+      }
+
+      .top-actions {
+        overflow-x: auto;
+      }
+
+      .donut-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --line: rgba(16, 24, 40, 0.28);
+        --line-strong: rgba(16, 24, 40, 0.42);
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .theme-b .sidebar,
+      .theme-b .topbar,
+      .theme-b .panel,
+      .theme-b .kpi-card,
+      .theme-b .activity-card {
+        background: #ffffff;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div>
+        <p class="eyebrow">Static dashboard view samples, no product code changed</p>
+        <h1>Dashboard redesign options for Project Plan Viewer.</h1>
+        <p class="intro-copy">The samples keep the project-manager job in focus: understand project health, identify schedule risk, see workload pressure, and decide what needs follow-up today.</p>
+      </div>
+      <nav class="jump-nav" aria-label="Dashboard sample links">
+        <a href="#sample-a">A. PM Command Center</a>
+        <a href="#sample-b">B. Resource Risk Desk</a>
+        <a href="#sample-c">C. Cutover War Room</a>
+      </nav>
+    </header>
+
+    <section class="sample theme-a" id="sample-a">
+      <div class="sample-header">
+        <div>
+          <div class="kicker">Sample A</div>
+          <h2>PM Command Center</h2>
+          <p class="sample-description">A balanced executive and working dashboard. The top answers whether the project is on track, the middle explains why, and the bottom lists exactly what the PM should chase next.</p>
+        </div>
+        <div class="notes">
+          <div class="note"><span class="note-label">Best for</span><span class="note-value">Default dashboard view for most project plans.</span></div>
+          <div class="note"><span class="note-label">Primary action</span><span class="note-value">Review risk queue and open the blocked task.</span></div>
+          <div class="note"><span class="note-label">Tradeoff</span><span class="note-value">More complete than minimal, but still scan-friendly.</span></div>
+        </div>
+      </div>
+
+      <div class="preview-shell">
+        <div class="dashboard-app">
+          <aside class="sidebar" aria-label="Dashboard navigation">
+            <div class="brand"><span class="brand-mark">P</span><span>Project Plan</span></div>
+            <ul class="nav-list">
+              <li class="nav-item">Gantt <span class="nav-count">48</span></li>
+              <li class="nav-item">Table <span class="nav-count">CSV</span></li>
+              <li class="nav-item">Board <span class="nav-count">6</span></li>
+              <li class="nav-item active">Dashboard <span class="nav-count">Live</span></li>
+              <li class="nav-item">Calendar <span class="nav-count">4mo</span></li>
+              <li class="nav-item">Timeline <span class="nav-count">Fit</span></li>
+            </ul>
+            <div class="user-card"><strong>PM Review</strong><span>Last saved 10:24 AM</span></div>
+          </aside>
+
+          <section class="dashboard-main">
+            <div class="topbar">
+              <input class="search" aria-label="Search dashboard tasks" value="Search tasks, owners, products, sites">
+              <div class="top-actions">
+                <button class="icon-btn" aria-label="Notifications">!</button>
+                <button class="icon-btn" aria-label="Settings">S</button>
+                <button class="primary-btn">Open Risk Task</button>
+              </div>
+            </div>
+
+            <div class="content">
+              <div class="hero-row">
+                <div>
+                  <h3>Project health is Watch</h3>
+                  <p>62% weighted complete against 68% planned pace. Four blockers need owner action.</p>
+                </div>
+                <span class="range-pill">Project range: Jan 8 - Sep 28</span>
+              </div>
+
+              <div class="kpi-grid">
+                <article class="kpi-card"><div class="kpi-top"><span>Weighted</span><span class="delta">-6%</span></div><div class="kpi-value">62%</div><div class="kpi-note">Actual vs planned pace</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Blocked</span><span class="delta">4</span></div><div class="kpi-value">4</div><div class="kpi-note">Needs PM follow-up</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Overdue</span><span class="delta">2</span></div><div class="kpi-value">2</div><div class="kpi-note">Past finish date</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Due 7 Days</span><span class="delta">8</span></div><div class="kpi-value">8</div><div class="kpi-note">Upcoming finishes</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Milestones</span><span class="delta">6</span></div><div class="kpi-value">6</div><div class="kpi-note">Leaf milestones</div></article>
+              </div>
+
+              <div class="charts-grid">
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Planned vs Actual Completion</h4><div class="panel-subtitle">Weekly progress pace with baseline reference</div></div><span class="range-pill">13 weeks</span></div>
+                  <div class="chart" aria-label="Line chart sample">
+                    <svg viewBox="0 0 720 250" role="img" aria-label="Actual completion trails planned pace">
+                      <path d="M28 205 C110 198 155 186 210 168 C275 146 320 130 375 112 C445 88 510 62 692 42" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>
+                      <path d="M28 212 C100 202 150 190 210 172 C260 160 315 144 375 128 C435 108 500 94 692 82" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+                      <path d="M28 212 C100 202 150 190 210 172 C260 160 315 144 375 128 C435 108 500 94 692 82 L692 232 L28 232 Z" fill="rgba(37,99,235,0.08)"/>
+                    </svg>
+                    <div class="chart-labels"><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span></div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Status Mix</h4><div class="panel-subtitle">Leaf tasks only</div></div></div>
+                  <div class="donut-wrap">
+                    <div class="donut" aria-hidden="true"></div>
+                    <div class="legend">
+                      <div class="legend-row"><span class="dot" style="--dot:#16a34a"></span><span>Completed</span><strong>21</strong></div>
+                      <div class="legend-row"><span class="dot" style="--dot:#2563eb"></span><span>In Progress</span><strong>13</strong></div>
+                      <div class="legend-row"><span class="dot" style="--dot:#f59e0b"></span><span>Not Started</span><strong>7</strong></div>
+                      <div class="legend-row"><span class="dot" style="--dot:#dc2626"></span><span>Blocked</span><strong>4</strong></div>
+                      <div class="legend-row"><span class="dot" style="--dot:#94a3b8"></span><span>Cancelled</span><strong>3</strong></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="bottom-grid">
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Schedule Risk Queue</h4><div class="panel-subtitle">Overdue and blocked leaf tasks</div></div></div>
+                  <div class="metric-list">
+                    <div class="risk-row"><span class="dot" style="--dot:#dc2626"></span><div><div class="row-title">Regional signoff package</div><div class="row-meta">Jordan | Expense | Madrid</div></div><span class="due">3d overdue</span></div>
+                    <div class="risk-row"><span class="dot" style="--dot:#dc2626"></span><div><div class="row-title">Rollback readiness</div><div class="row-meta">SRE | Singapore | Cutover</div></div><span class="due">Blocked</span></div>
+                    <div class="risk-row"><span class="dot" style="--dot:#f59e0b"></span><div><div class="row-title">Data migration validation</div><div class="row-meta">Avery | Product Ops</div></div><span class="due">Tomorrow</span></div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Recent Activity</h4><div class="panel-subtitle">Actions that changed the plan</div></div></div>
+                  <div class="metric-list">
+                    <div class="activity-row"><span class="dot" style="--dot:#2563eb"></span><div><div class="row-title">Start date updated</div><div class="row-meta">Gateway certification moved after predecessor</div></div><span class="due">10:18</span></div>
+                    <div class="activity-row"><span class="dot" style="--dot:#16a34a"></span><div><div class="row-title">Milestone completed</div><div class="row-meta">Kickoff call marked complete</div></div><span class="due">09:42</span></div>
+                    <div class="activity-row"><span class="dot" style="--dot:#f59e0b"></span><div><div class="row-title">Baseline toggled</div><div class="row-meta">Baseline visible in Gantt and Table</div></div><span class="due">Yesterday</span></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="sample theme-b" id="sample-b">
+      <div class="sample-header">
+        <div>
+          <div class="kicker">Sample B</div>
+          <h2>Resource Risk Desk</h2>
+          <p class="sample-description">A dashboard for PMs who manage by ownership and workload. It puts resource pressure, blocked work, and upcoming finishes above generic status summaries.</p>
+        </div>
+        <div class="notes">
+          <div class="note"><span class="note-label">Best for</span><span class="note-value">Plans with many owners, resources, sites, and products.</span></div>
+          <div class="note"><span class="note-label">Primary action</span><span class="note-value">Balance resource load and unblock owners.</span></div>
+          <div class="note"><span class="note-label">Tradeoff</span><span class="note-value">Less executive-simple, more operationally useful.</span></div>
+        </div>
+      </div>
+
+      <div class="preview-shell">
+        <div class="dashboard-app">
+          <aside class="sidebar" aria-label="Dashboard navigation">
+            <div class="brand"><span class="brand-mark">P</span><span>PM Workspace</span></div>
+            <ul class="nav-list">
+              <li class="nav-item">Overview <span class="nav-count">62%</span></li>
+              <li class="nav-item active">Resources <span class="nav-count">14</span></li>
+              <li class="nav-item">Products <span class="nav-count">5</span></li>
+              <li class="nav-item">Sites <span class="nav-count">9</span></li>
+              <li class="nav-item">Risks <span class="nav-count">6</span></li>
+            </ul>
+            <div class="user-card"><strong>Resource lens</strong><span>Sorted by blocked work</span></div>
+          </aside>
+
+          <section class="dashboard-main">
+            <div class="topbar">
+              <input class="search" aria-label="Search resources" value="Filter by owner, site, product, status">
+              <div class="top-actions"><button class="icon-btn" aria-label="Export">E</button><button class="icon-btn" aria-label="Settings">S</button><button class="primary-btn">Open Board</button></div>
+            </div>
+
+            <div class="content">
+              <div class="hero-row">
+                <div><h3>Two owners carry most active risk</h3><p>Jordan and SRE own 6 of 8 blocked or overdue items. Redistribute before the next checkpoint.</p></div>
+                <span class="range-pill">Grouped by owner</span>
+              </div>
+
+              <div class="kpi-grid">
+                <article class="kpi-card"><div class="kpi-top"><span>Owners</span><span class="delta">14</span></div><div class="kpi-value">14</div><div class="kpi-note">With active tasks</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Highest Load</span><span class="delta">91%</span></div><div class="kpi-value">SRE</div><div class="kpi-note">Average active completion pressure</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Blocked Owners</span><span class="delta">4</span></div><div class="kpi-value">4</div><div class="kpi-note">Need escalation</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Unassigned</span><span class="delta">3</span></div><div class="kpi-value">3</div><div class="kpi-note">No resource value</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Due Soon</span><span class="delta">8</span></div><div class="kpi-value">8</div><div class="kpi-note">Finish in 7 days</div></article>
+              </div>
+
+              <div class="charts-grid">
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Owner Load by Active Task Count</h4><div class="panel-subtitle">Completion weighted with blocked work highlighted</div></div></div>
+                  <div class="chart">
+                    <div class="bars">
+                      <div class="bar-col"><div class="bar-stack" style="--h:92%;--p:74%"><span class="bar-fill"></span></div><span>SRE</span></div>
+                      <div class="bar-col"><div class="bar-stack" style="--h:82%;--p:62%"><span class="bar-fill"></span></div><span>Jordan</span></div>
+                      <div class="bar-col"><div class="bar-stack" style="--h:70%;--p:54%"><span class="bar-fill"></span></div><span>Maya</span></div>
+                      <div class="bar-col"><div class="bar-stack" style="--h:58%;--p:80%"><span class="bar-fill"></span></div><span>Avery</span></div>
+                      <div class="bar-col"><div class="bar-stack" style="--h:48%;--p:42%"><span class="bar-fill"></span></div><span>Lee</span></div>
+                      <div class="bar-col"><div class="bar-stack" style="--h:40%;--p:38%"><span class="bar-fill"></span></div><span>Chen</span></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Resource Actions</h4><div class="panel-subtitle">Owner-level follow-ups</div></div></div>
+                  <div class="metric-list">
+                    <div class="resource-row"><span class="dot" style="--dot:#dc2626"></span><div><div class="row-title">SRE</div><div class="row-meta">7 tasks | 2 blocked | 1 overdue</div></div><span class="due">91%</span><div class="resource-meter"><span style="--w:91%"></span></div></div>
+                    <div class="resource-row"><span class="dot" style="--dot:#f59e0b"></span><div><div class="row-title">Jordan</div><div class="row-meta">6 tasks | 2 blocked | 1 overdue</div></div><span class="due">82%</span><div class="resource-meter"><span style="--w:82%"></span></div></div>
+                    <div class="resource-row"><span class="dot" style="--dot:#2563eb"></span><div><div class="row-title">Maya</div><div class="row-meta">5 tasks | 0 blocked | 2 due soon</div></div><span class="due">70%</span><div class="resource-meter"><span style="--w:70%"></span></div></div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="bottom-grid">
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Upcoming Owner Check-ins</h4><div class="panel-subtitle">Tasks finishing in the next 14 days</div></div></div>
+                  <div class="metric-list">
+                    <div class="activity-row"><span class="dot" style="--dot:#0f766e"></span><div><div class="row-title">Migration runbook review</div><div class="row-meta">Avery | Friday checkpoint</div></div><span class="due">2d</span></div>
+                    <div class="activity-row"><span class="dot" style="--dot:#0f766e"></span><div><div class="row-title">Support handoff</div><div class="row-meta">Lee | Product Service</div></div><span class="due">5d</span></div>
+                    <div class="activity-row"><span class="dot" style="--dot:#f59e0b"></span><div><div class="row-title">Site readiness review</div><div class="row-meta">Chen | Paris</div></div><span class="due">7d</span></div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Product / Site Exposure</h4><div class="panel-subtitle">Where owner load is concentrated</div></div></div>
+                  <div class="metric-list">
+                    <div class="legend-row"><span class="dot" style="--dot:#0f766e"></span><span>Expense | Madrid</span><strong>11 tasks</strong></div>
+                    <div class="legend-row"><span class="dot" style="--dot:#2563eb"></span><span>Payments | NYC</span><strong>9 tasks</strong></div>
+                    <div class="legend-row"><span class="dot" style="--dot:#f59e0b"></span><span>Billing | London</span><strong>7 tasks</strong></div>
+                    <div class="legend-row"><span class="dot" style="--dot:#64748b"></span><span>Unassigned site</span><strong>3 tasks</strong></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="sample theme-c" id="sample-c">
+      <div class="sample-header">
+        <div>
+          <div class="kicker">Sample C</div>
+          <h2>Cutover War Room</h2>
+          <p class="sample-description">A deadline-first dashboard for cutover plans. It makes go-live readiness, blockers, checkpoint timing, and rollback risk more visible than broad status reporting.</p>
+        </div>
+        <div class="notes">
+          <div class="note"><span class="note-label">Best for</span><span class="note-value">CutoverPlan_Template.csv and time-boxed execution plans.</span></div>
+          <div class="note"><span class="note-label">Primary action</span><span class="note-value">Clear blockers before the go-live window.</span></div>
+          <div class="note"><span class="note-label">Tradeoff</span><span class="note-value">Very focused on execution windows, less general-purpose.</span></div>
+        </div>
+      </div>
+
+      <div class="preview-shell">
+        <div class="dashboard-app">
+          <aside class="sidebar" aria-label="Dashboard navigation">
+            <div class="brand"><span class="brand-mark">P</span><span>Cutover Plan</span></div>
+            <ul class="nav-list">
+              <li class="nav-item active">War Room <span class="nav-count">T-2</span></li>
+              <li class="nav-item">Checkpoints <span class="nav-count">9</span></li>
+              <li class="nav-item">Rollback <span class="nav-count">2</span></li>
+              <li class="nav-item">Sites <span class="nav-count">4</span></li>
+              <li class="nav-item">Owners <span class="nav-count">12</span></li>
+            </ul>
+            <div class="user-card"><strong>Go-live view</strong><span>Window starts Friday</span></div>
+          </aside>
+
+          <section class="dashboard-main">
+            <div class="topbar">
+              <input class="search" aria-label="Search cutover tasks" value="Search blockers, checkpoints, rollback tasks">
+              <div class="top-actions"><button class="icon-btn" aria-label="Alert">!</button><button class="icon-btn" aria-label="Settings">S</button><button class="primary-btn">Open Blocker</button></div>
+            </div>
+
+            <div class="content">
+              <div class="hero-row">
+                <div><h3>Go-live readiness is constrained by rollback approval</h3><p>Two blockers remain in the T-2 window. Current schedule can recover if both close today.</p></div>
+                <span class="range-pill">Cutover window: T-3 to Go Live</span>
+              </div>
+
+              <div class="kpi-grid">
+                <article class="kpi-card"><div class="kpi-top"><span>Readiness</span><span class="delta">68%</span></div><div class="kpi-value">68%</div><div class="kpi-note">Execution tasks complete</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Blockers</span><span class="delta">2</span></div><div class="kpi-value">2</div><div class="kpi-note">Must close today</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Checkpoints</span><span class="delta">9</span></div><div class="kpi-value">9</div><div class="kpi-note">Milestone gates</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Rollback</span><span class="delta">Risk</span></div><div class="kpi-value">1</div><div class="kpi-note">Approval missing</div></article>
+                <article class="kpi-card"><div class="kpi-top"><span>Sites</span><span class="delta">4</span></div><div class="kpi-value">4</div><div class="kpi-note">Active regions</div></article>
+              </div>
+
+              <div class="charts-grid">
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Cutover Window Burnup</h4><div class="panel-subtitle">Tasks completed by execution window</div></div><span class="range-pill">T-3 to T+1</span></div>
+                  <div class="chart" aria-label="Cutover burnup chart">
+                    <svg viewBox="0 0 720 250" role="img" aria-label="Cutover burnup sample">
+                      <path d="M40 212 L120 190 L200 168 L280 134 L360 104 L440 78 L520 56 L680 40" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>
+                      <path d="M40 218 L120 198 L200 176 L280 150 L360 126 L440 96 L520 82 L680 74" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                      <path d="M40 218 L120 198 L200 176 L280 150 L360 126 L440 96 L520 82 L680 74 L680 232 L40 232 Z" fill="rgba(217,119,6,0.12)"/>
+                    </svg>
+                    <div class="chart-labels"><span>T-3</span><span>T-2</span><span>T-1</span><span>Go Live</span><span>T+1</span></div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Checkpoint Status</h4><div class="panel-subtitle">Milestone gates by readiness</div></div></div>
+                  <div class="donut-wrap">
+                    <div class="donut" aria-hidden="true"></div>
+                    <div class="legend">
+                      <div class="legend-row"><span class="dot" style="--dot:#16a34a"></span><span>Passed</span><strong>5</strong></div>
+                      <div class="legend-row"><span class="dot" style="--dot:#2563eb"></span><span>In progress</span><strong>2</strong></div>
+                      <div class="legend-row"><span class="dot" style="--dot:#f59e0b"></span><span>At risk</span><strong>1</strong></div>
+                      <div class="legend-row"><span class="dot" style="--dot:#dc2626"></span><span>Blocked</span><strong>1</strong></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="bottom-grid">
+                <section class="panel">
+                  <div class="panel-head"><div><h4>Blocker Queue</h4><div class="panel-subtitle">Tasks blocking the cutover path</div></div></div>
+                  <div class="metric-list">
+                    <div class="risk-row"><span class="dot" style="--dot:#dc2626"></span><div><div class="row-title">Rollback script approval</div><div class="row-meta">SRE | Singapore | T-2 gate</div></div><span class="due">Today</span></div>
+                    <div class="risk-row"><span class="dot" style="--dot:#dc2626"></span><div><div class="row-title">Finance freeze confirmation</div><div class="row-meta">Jordan | Expense | Madrid</div></div><span class="due">Today</span></div>
+                    <div class="risk-row"><span class="dot" style="--dot:#f59e0b"></span><div><div class="row-title">Support handoff</div><div class="row-meta">Lee | Service Desk</div></div><span class="due">T-1</span></div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-head"><div><h4>War Room Activity</h4><div class="panel-subtitle">Most recent operational changes</div></div></div>
+                  <div class="metric-list">
+                    <div class="activity-row"><span class="dot" style="--dot:#d97706"></span><div><div class="row-title">Checkpoint moved</div><div class="row-meta">Rollback readiness shifted to T-2 16:00</div></div><span class="due">11:06</span></div>
+                    <div class="activity-row"><span class="dot" style="--dot:#16a34a"></span><div><div class="row-title">Validation complete</div><div class="row-meta">Migration rehearsal marked complete</div></div><span class="due">10:41</span></div>
+                    <div class="activity-row"><span class="dot" style="--dot:#dc2626"></span><div><div class="row-title">New blocker</div><div class="row-meta">Finance freeze confirmation blocked</div></div><span class="due">09:58</span></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">These are static dashboard design samples only. They do not load CSV files, save data, or change the current Project Plan Viewer implementation.</p>
+  </main>
+</body>
+</html>

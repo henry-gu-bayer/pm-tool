@@ -403,6 +403,50 @@
       font-size: var(--font-size-sm);
     }
 
+    /* Short orientation block shown before a project is loaded. */
+    .empty-hints {
+      display: grid;
+      gap: var(--space-2);
+      max-width: 560px;
+      margin: var(--space-4) auto 0;
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+      font-size: var(--font-size-sm);
+      line-height: var(--line-height-base);
+      text-align: left;
+    }
+
+    .empty-hints p {
+      margin: 0;
+    }
+
+    .empty-hints code {
+      padding: 0 4px;
+      border-radius: var(--radius-sm);
+      background: var(--color-white);
+      color: var(--color-text);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: var(--font-size-xs);
+    }
+
+    .empty-hints kbd {
+      display: inline-block;
+      min-width: 18px;
+      padding: 0 4px;
+      border: 1px solid var(--color-border-strong);
+      border-bottom-width: 2px;
+      border-radius: var(--radius-sm);
+      background: var(--color-white);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: var(--font-size-2xs);
+      font-weight: var(--font-weight-semibold);
+      text-align: center;
+    }
+
     .sample-csv-preview {
       margin-top: var(--space-5);
       border: 1px solid var(--color-border);
@@ -867,6 +911,31 @@
       cursor: pointer;
     }
 
+    .task-table td.is-percent-editable,
+    .gantt-left-row .is-percent-editable {
+      cursor: text;
+    }
+
+    .task-table td.is-percent-readonly,
+    .gantt-left-row .is-percent-readonly {
+      cursor: help;
+      color: var(--color-text-muted);
+    }
+
+    .percent-inline-input {
+      width: 100%;
+      max-width: 4.5rem;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0.15rem 0.3rem;
+      border: 1px solid var(--color-border-strong, #94a3b8);
+      border-radius: 4px;
+      background: var(--color-surface, #fff);
+      color: inherit;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+
     .task-table .col-task-id {
       width: 96px;
       color: var(--color-text-muted);
@@ -1329,6 +1398,10 @@
       display: grid;
       gap: var(--space-1);
       min-width: 0;
+      /* Pin rows to the top. A field with a helper line is taller than its
+         neighbours, and without this the extra height is spread between rows,
+         pushing its input out of line with the rest of the grid. */
+      align-content: start;
     }
 
     .task-editor-field label {
@@ -1344,6 +1417,24 @@
 
     .task-editor-field.has-helper {
       align-content: start;
+    }
+
+    /* Inline guidance under editor fields. Kept subtle so it reads as help,
+       not as a validation message. */
+    .task-editor-helper {
+      margin: 0;
+      color: var(--color-text-subtle);
+      font-size: var(--font-size-xs);
+      line-height: var(--line-height-base);
+    }
+
+    .task-editor-helper code {
+      padding: 0 3px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-muted);
+      color: var(--color-text-muted);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: var(--font-size-2xs);
     }
 
     .task-editor-percent-field {
@@ -1516,6 +1607,16 @@
 
     .filter-panel[hidden] {
       display: none;
+    }
+
+    .filter-note {
+      margin: 0;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      color: var(--color-text-muted);
+      background: var(--color-surface);
+      font-size: var(--font-size-xs);
+      line-height: var(--line-height-base);
     }
 
     .filter-section {
@@ -2452,11 +2553,13 @@
     .time-axis {
       position: sticky;
       top: 0;
-      z-index: 2;
+      /* Stay above bars/milestones/dependency lines while the chart scrolls. */
+      z-index: 12;
       display: flex;
       height: 48px;
       border-bottom: 1px solid var(--color-border-strong);
       background: var(--color-header);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
     }
 
     .time-cell {
@@ -3648,8 +3751,8 @@
         <button class="top-button" id="open-file-button" type="button">Open</button>
         <button class="top-button" id="new-template-button" type="button">New Template</button>
         <button class="top-button" id="refresh-file-button" type="button" disabled>Refresh</button>
-        <button class="top-button" id="save-file-button" type="button">Save</button>
-        <button class="top-button" id="save-as-file-button" type="button">Save As</button>
+        <button class="top-button" id="save-file-button" type="button" title="Writes back to the opened file in Chrome and Edge. Other browsers download a copy instead.">Save</button>
+        <button class="top-button" id="save-as-file-button" type="button" title="Save under a new name or download a copy of the CSV.">Save As</button>
       </div>
     </header>
 
@@ -3704,7 +3807,7 @@
         <span class="status-separator" aria-hidden="true"></span>
         <a class="status-item status-link" href="https://github.com/henry-gu/pm-tool" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span class="status-separator" aria-hidden="true"></span>
-        <span class="status-item status-version">Version: 20260827</span>
+        <span class="status-item status-version">Version: 20261216</span>
       </div>
     </footer>
   </div>
@@ -3934,7 +4037,8 @@
     }
 
     function serialiseCSV(tasks) {
-      // Do not mutate group schedule/percent fields on export; preserve authored CSV values.
+      // Group Complete% is already rolled up into task.percent_complete by buildTree.
+      // Schedule fields on groups remain authored values.
       const columns = getExportColumns(tasks);
       const header = columns.map((column) => quoteCSVValue(getColumnLabel(column))).join(",");
       const rows = tasks.map((task) => {
@@ -4068,16 +4172,33 @@
     }
 
     function finalizeGroupFlags(tasks) {
+      // Outline Task Level alone does not make a row a group. Only rows with
+      // children are summary groups. Terminal rows (even with Level 3/4) are
+      // editable leaf tasks — required for MS Project-style CSVs where every
+      // row has a Task Level.
       tasks.forEach((task) => {
-        if ((task._children || []).length > 0) {
-          task._isGroup = true;
+        task._isGroup = (task._children || []).length > 0;
+      });
+
+      // Align leaf progress first, then roll percent up into every parent level.
+      tasks.forEach((task) => {
+        if (!task._isGroup) {
+          alignPercentCompleteWithStatus(task);
         }
       });
+      applyGroupRollups(tasks);
     }
 
     function applyGroupRollups(tasks) {
-      // Keep authored group Start/Finish/Duration/% Complete intact.
-      // Views that need rollups call getTaskDateRange / getTaskPercentComplete instead.
+      // Parent/group Complete% is derived from leaf descendants (duration-weighted).
+      // Dates stay authored; only percent is rolled up into each summary row.
+      tasks.forEach((task) => {
+        if (!task._isGroup) {
+          return;
+        }
+
+        task.percent_complete = getTaskPercentComplete(task);
+      });
       return tasks;
     }
 
@@ -4258,6 +4379,7 @@
         task.task_status = deriveTaskStatus(task);
       }
 
+      alignPercentCompleteWithStatus(task);
       refreshComputedFields(task);
 
       return task;
@@ -4555,6 +4677,17 @@
       return percentByStatus[status] ?? 0;
     }
 
+    function alignPercentCompleteWithStatus(task) {
+      if (!task) {
+        return;
+      }
+
+      // Completed always means 100% complete, even if the CSV still says 0%.
+      if (normalizeStatusValue(task.task_status) === "completed") {
+        task.percent_complete = 100;
+      }
+    }
+
     function getTaskPercentComplete(task) {
       if (!task?._isGroup) {
         return parsePercentValue(task?.percent_complete);
@@ -4583,6 +4716,10 @@
       return Math.max(1, parseIntegerValue(task?.duration_days));
     }
 
+    function isTerminalTask(task) {
+      return !task || !(task._children || []).length;
+    }
+
     function getLeafDescendants(task) {
       const children = task?._children || [];
 
@@ -4591,7 +4728,7 @@
       }
 
       return children.flatMap((child) => {
-        return child._isGroup ? getLeafDescendants(child) : [child];
+        return isTerminalTask(child) ? [child] : getLeafDescendants(child);
       });
     }
 
@@ -5044,17 +5181,26 @@
         state.project.fileHandle = fileHandle;
         state.project.sourceFile = sourceFile;
         state.project.sourceUrl = sourceUrl;
-        state.project.lastSavedText = serialiseCSV(state.project.tasks);
-        state.project.isDirty = false;
         state.ui.selectedTaskId = null;
         state.ui.collapsedTaskIds.clear();
         state.ui.ganttGroupsOnly = false;
         state.ui.ganttGroupsOnlyExpandedIds.clear();
         state.ui.calendarDate = "";
 
+        // Keep Task# equal to row order (1..n) and remap Predecessors/Successors.
+        const renumberedOnLoad = ensureSequentialTaskIds();
+        state.project.lastSavedText = serialiseCSV(state.project.tasks);
+        state.project.isDirty = false;
+
         closeTaskEditor();
-        renderCurrentView();
+        showProjectInFittedGanttView();
         updateStatusBar();
+
+        if (renumberedOnLoad) {
+          showToast("Task# was normalized to match row order; dependencies were remapped. Save to keep changes.", "info");
+          markProjectDirty();
+        }
+
         return true;
       } catch (error) {
         console.error(error);
@@ -5455,6 +5601,75 @@
       showToast(`Downloaded ${template.filename}`, "success");
     }
 
+    function captureMainViewScrollState() {
+      const mainContent = document.getElementById("main-content");
+
+      if (!mainContent) {
+        return [];
+      }
+
+      return ADAPTIVE_SCROLLBAR_SELECTORS.flatMap((selector) => (
+        Array.from(mainContent.querySelectorAll(selector)).map((element, index) => ({
+          selector,
+          index,
+          scrollTop: element.scrollTop,
+          scrollLeft: element.scrollLeft
+        }))
+      ));
+    }
+
+    function restoreMainViewScrollState(entries) {
+      const mainContent = document.getElementById("main-content");
+
+      if (!mainContent || !entries?.length) {
+        return;
+      }
+
+      entries.forEach((entry) => {
+        const element = mainContent.querySelectorAll(entry.selector)[entry.index];
+
+        if (!element) {
+          return;
+        }
+
+        element.scrollTop = entry.scrollTop;
+        element.scrollLeft = entry.scrollLeft;
+      });
+    }
+
+    function scrollTaskRowIntoView(taskId) {
+      if (!taskId) {
+        return;
+      }
+
+      const escapedId = typeof CSS !== "undefined" && CSS.escape
+        ? CSS.escape(String(taskId))
+        : String(taskId).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      const view = state.ui.currentView;
+      let selector = "";
+
+      if (view === "table") {
+        selector = `.task-table tr[data-task-id="${escapedId}"]`;
+      } else if (view === "gantt") {
+        selector = `.gantt-left-row[data-task-id="${escapedId}"]`;
+      } else if (view === "board") {
+        selector = `.task-card[data-task-id="${escapedId}"]`;
+      } else if (view === "timeline") {
+        selector = `.timeline-left-row[data-task-id="${escapedId}"], .timeline-task[data-task-id="${escapedId}"]`;
+      } else if (view === "calendar") {
+        selector = `.calendar-task-chip[data-task-id="${escapedId}"]`;
+      }
+
+      if (!selector) {
+        return;
+      }
+
+      document.querySelector(selector)?.scrollIntoView({
+        block: "nearest",
+        inline: "nearest"
+      });
+    }
+
     function renderCurrentView() {
       const mainContent = document.getElementById("main-content");
 
@@ -5466,6 +5681,8 @@
 
       const view = state.ui.currentView;
       const filteredTasks = getFilteredTasks();
+      const scrollState = captureMainViewScrollState();
+      const selectedTaskId = state.ui.selectedTaskId;
       let renderedView;
 
       if (state.project.tasks.length === 0) {
@@ -5491,7 +5708,21 @@
       updateToolbarControls();
       updateFilterButton();
       updateStatusBar();
-      scheduleAdaptiveScrollbarUpdate(renderedView);
+
+      if (adaptiveScrollbarFrame) {
+        cancelAnimationFrame(adaptiveScrollbarFrame);
+      }
+
+      // Restore scroll after layout/scrollbar pass so save/edit does not jump to top.
+      adaptiveScrollbarFrame = requestAnimationFrame(() => {
+        updateAdaptiveScrollbars(renderedView);
+        restoreMainViewScrollState(scrollState);
+        adaptiveScrollbarFrame = requestAnimationFrame(() => {
+          adaptiveScrollbarFrame = 0;
+          restoreMainViewScrollState(scrollState);
+          scrollTaskRowIntoView(selectedTaskId);
+        });
+      });
     }
 
     function scheduleAdaptiveScrollbarUpdate(root = document) {
@@ -5572,11 +5803,64 @@
       panel.append(title, copy);
 
       if (taskCount === 0) {
-        panel.append(renderCsvStartupPicker());
+        panel.append(renderEmptyStateHints(), renderCsvStartupPicker());
       }
 
       section.append(panel);
       return section;
+    }
+
+    function renderEmptyStateHints() {
+      // Short orientation for first-time users: what a project file needs, how
+      // saving behaves, and the three interactions that are not obvious.
+      const wrapper = document.createElement("div");
+      const outline = document.createElement("p");
+      const saving = document.createElement("p");
+      const editing = document.createElement("p");
+      const shortcuts = document.createElement("p");
+
+      wrapper.className = "empty-hints";
+
+      outline.append(
+        document.createTextNode("A project CSV needs at least "),
+        createInlineCode("Task#, Task Level, Task Name, Status, Duration, Start, Finish"),
+        document.createTextNode(". Task Level 1–5 starts a group; leave it blank for a leaf task.")
+      );
+
+      saving.textContent = "Chrome and Edge write Save back to the opened file. Other browsers download a copy instead. There is no autosave, so save before closing the tab.";
+
+      editing.textContent = "Double-click any row, bar, or card to open the task editor. Drag rows to reorder, drag Gantt bars to reschedule, and click a Complete% cell to edit it.";
+
+      shortcuts.append(
+        document.createTextNode("Shortcuts: "),
+        createInlineKey("G"),
+        document.createTextNode(" Gantt, "),
+        createInlineKey("T"),
+        document.createTextNode(" Table, "),
+        createInlineKey("B"),
+        document.createTextNode(" Board, "),
+        createInlineKey("L"),
+        document.createTextNode(" Timeline, "),
+        createInlineKey("C"),
+        document.createTextNode(" Calendar, "),
+        createInlineKey("D"),
+        document.createTextNode(" Dashboard.")
+      );
+
+      wrapper.append(outline, saving, editing, shortcuts);
+      return wrapper;
+    }
+
+    function createInlineCode(text) {
+      const code = document.createElement("code");
+      code.textContent = text;
+      return code;
+    }
+
+    function createInlineKey(text) {
+      const key = document.createElement("kbd");
+      key.textContent = text;
+      return key;
     }
 
     function renderCsvStartupPicker() {
@@ -6465,6 +6749,10 @@
           span.append(renderGanttTaskName(task));
         } else {
           span.textContent = getGanttColumnValue(task, column.field);
+        }
+
+        if (column.field === "percent_complete") {
+          wirePercentCompleteCell(span, task);
         }
 
         row.append(span);
@@ -8262,6 +8550,10 @@
           cell.addEventListener("click", (event) => handleTaskNameSelectOnly(event, task));
         }
 
+        if (column.field === "percent_complete") {
+          wirePercentCompleteCell(cell, task);
+        }
+
         row.append(cell);
       });
 
@@ -8532,14 +8824,20 @@
       ];
 
       state.project.tasks = buildTree(nextTasks);
-      state.ui.selectedTaskId = findTaskById(state.ui.selectedTaskId)?.task_id || block[0]?.task_id || null;
+      state.ui.selectedTaskId = state.ui.selectedTaskId || draggedTaskId;
+      // Row order is the source of truth: renumber Task# 1..n and remap deps.
+      const idMap = renumberTasksAndReferences();
+      state.project.tasks = buildTree(state.project.tasks);
       if (intent === "inside") {
-        state.ui.collapsedTaskIds.delete(targetTask.task_id);
-        state.ui.ganttGroupsOnlyExpandedIds.add(targetTask.task_id);
+        const newTargetId = idMap.get(String(targetTaskId));
+        if (newTargetId) {
+          state.ui.collapsedTaskIds.delete(newTargetId);
+          state.ui.ganttGroupsOnlyExpandedIds.add(newTargetId);
+        }
       }
       markProjectDirty();
       renderCurrentView();
-      showToast("Task order updated.", "success");
+      showToast("Task order updated. Task# and dependencies renumbered.", "success");
     }
 
     function getTaskInsertIndex(tasks, targetTask, intent, draggedTask = null) {
@@ -8619,6 +8917,16 @@
       return false;
     }
 
+    function taskIdsAreSequential(tasks = state.project.tasks) {
+      return tasks.every((task, index) => String(task.task_id) === String(index + 1));
+    }
+
+    function remapTaskIdList(values, idMap) {
+      return parseListValue(values)
+        .map((taskId) => idMap.get(String(taskId)) || String(taskId))
+        .filter(Boolean);
+    }
+
     function renumberTasksAndReferences() {
       const idMap = new Map();
       const previousSelectedTaskId = state.ui.selectedTaskId;
@@ -8626,23 +8934,34 @@
       const previousGroupsOnlyExpandedIds = new Set(state.ui.ganttGroupsOnlyExpandedIds);
 
       state.project.tasks.forEach((task, index) => {
-        idMap.set(task.task_id, String(index + 1));
+        idMap.set(String(task.task_id), String(index + 1));
       });
 
       state.project.tasks.forEach((task, index) => {
         task.task_id = String(index + 1);
         task._generatedTaskId = false;
-        task.dependencies = parseListValue(task.dependencies).map((dependencyId) => idMap.get(dependencyId) || dependencyId);
-        task.successors = parseListValue(task.successors).map((successorId) => idMap.get(successorId) || successorId);
+        task.dependencies = remapTaskIdList(task.dependencies, idMap);
+        task.successors = remapTaskIdList(task.successors, idMap);
       });
 
-      state.ui.selectedTaskId = idMap.get(previousSelectedTaskId) || previousSelectedTaskId;
+      state.ui.selectedTaskId = idMap.get(String(previousSelectedTaskId)) || previousSelectedTaskId;
       state.ui.collapsedTaskIds = new Set(
-        [...previousCollapsedIds].map((taskId) => idMap.get(taskId) || taskId)
+        [...previousCollapsedIds].map((taskId) => idMap.get(String(taskId)) || taskId)
       );
       state.ui.ganttGroupsOnlyExpandedIds = new Set(
-        [...previousGroupsOnlyExpandedIds].map((taskId) => idMap.get(taskId) || taskId)
+        [...previousGroupsOnlyExpandedIds].map((taskId) => idMap.get(String(taskId)) || taskId)
       );
+      return idMap;
+    }
+
+    function ensureSequentialTaskIds() {
+      if (state.project.tasks.length === 0 || taskIdsAreSequential()) {
+        return false;
+      }
+
+      renumberTasksAndReferences();
+      state.project.tasks = buildTree(state.project.tasks);
+      return true;
     }
 
     function normaliseTaskValue(field, value) {
@@ -9432,10 +9751,14 @@
 
     function addBlankTask() {
       const task = createBlankTask();
+      const newTaskIdBeforeRenumber = String(task.task_id);
       const shouldInsertAfterSelection = ["gantt", "table"].includes(state.ui.currentView);
       const selectedTask = shouldInsertAfterSelection ? findTaskById(state.ui.selectedTaskId) : null;
-      const insertIndex = selectedTask ? getTaskRowInsertIndexAfter(selectedTask) : state.project.tasks.length;
+      const insertIndex = selectedTask
+        ? getTaskRowInsertIndexAfter(selectedTask)
+        : state.project.tasks.length;
       const previousView = state.ui.currentView;
+      const selectedWasGroup = Boolean(selectedTask?._isGroup);
 
       state.project.tasks = [
         ...state.project.tasks.slice(0, insertIndex),
@@ -9443,11 +9766,19 @@
         ...state.project.tasks.slice(insertIndex)
       ];
       state.project.tasks = buildTree(state.project.tasks);
-      state.ui.selectedTaskId = task.task_id;
+      const idMap = renumberTasksAndReferences();
+      state.project.tasks = buildTree(state.project.tasks);
 
-      if (selectedTask?._isGroup) {
-        state.ui.collapsedTaskIds.delete(selectedTask.task_id);
-        state.ui.ganttGroupsOnlyExpandedIds.add(selectedTask.task_id);
+      // Always open the newly added task — not the previously selected row.
+      const newTaskId = idMap.get(newTaskIdBeforeRenumber) || String(task.task_id);
+      state.ui.selectedTaskId = newTaskId;
+
+      if (selectedWasGroup) {
+        const inserted = findTaskById(newTaskId);
+        if (inserted?._parent) {
+          state.ui.collapsedTaskIds.delete(inserted._parent);
+          state.ui.ganttGroupsOnlyExpandedIds.add(inserted._parent);
+        }
       }
 
       if (!["gantt", "table"].includes(previousView)) {
@@ -9456,7 +9787,7 @@
 
       markProjectDirty();
       renderCurrentView();
-      openTaskEditor(state.ui.selectedTaskId);
+      openTaskEditor(newTaskId);
     }
 
     function getTaskRowInsertIndexAfter(task) {
@@ -9612,8 +9943,22 @@
       const cancelButton = document.createElement("button");
       const deleteButton = document.createElement("button");
       const taskNameField = createTaskEditorField("Task Name", "task_name", "text", task.task_name);
-      const taskLevelField = createTaskEditorField("Level", "task_level", "select", task.task_level, TASK_LEVEL_OPTIONS);
-      const statusField = createTaskEditorField("Status", "task_status", "select", getTaskStatus(task), STATUS_OPTIONS);
+      const taskLevelField = createTaskEditorField(
+        "Level",
+        "task_level",
+        "select",
+        task.task_level,
+        TASK_LEVEL_OPTIONS,
+        createEditorHelper("1–5 starts a group. Blank makes a leaf task under the nearest group.")
+      );
+      const statusField = createTaskEditorField(
+        "Status",
+        "task_status",
+        "select",
+        getTaskStatus(task),
+        STATUS_OPTIONS,
+        createEditorHelper("Completed forces 100%, Not Started forces 0%. Other statuses keep the current %.")
+      );
       const percentField = task._isGroup
         ? createReadOnlyTaskEditorMetric("% Complete", `${getTaskPercentComplete(task)}%`)
         : createPercentCompleteField(task.percent_complete);
@@ -9651,12 +9996,44 @@
       const scheduleFields = [];
       const ownershipFields = [];
       const dependencyFields = [
-        createTaskEditorField("Predecessors", "dependencies", "text", formatTableValue(task.dependencies, "dependencies"), null, renderDependencyTags(task.dependencies)),
-        createTaskEditorField("Successors", "successors", "text", formatTableValue(task.successors, "successors"), null, renderDependencyTags(task.successors)),
-        createTaskEditorField("Constrain Type", "constraint_type", "select", normalizeConstraintTypeValue(task.constraint_type), getConstraintTypeOptions(task.constraint_type))
+        createTaskEditorField(
+          "Predecessors",
+          "dependencies",
+          "text",
+          formatTableValue(task.dependencies, "dependencies"),
+          null,
+          renderDependencyTags(task.dependencies),
+          "Comma-separated task IDs, e.g. 3 or 7,42. Saving a start earlier than a predecessor's finish moves it forward."
+        ),
+        createTaskEditorField(
+          "Successors",
+          "successors",
+          "text",
+          formatTableValue(task.successors, "successors"),
+          null,
+          renderDependencyTags(task.successors),
+          "Stored and exported only. Successors do not reschedule anything — edit the downstream task's Predecessors instead."
+        ),
+        createTaskEditorField(
+          "Constrain Type",
+          "constraint_type",
+          "select",
+          normalizeConstraintTypeValue(task.constraint_type),
+          getConstraintTypeOptions(task.constraint_type),
+          null,
+          "Recorded in the CSV as reference. No constraint logic is applied beyond predecessor finish dates."
+        )
       ];
       const baselineFields = [
-        createTaskEditorField("Baseline Start", "baseline_start_date", "date", task.baseline_start_date || ""),
+        createTaskEditorField(
+          "Baseline Start",
+          "baseline_start_date",
+          "date",
+          task.baseline_start_date || "",
+          null,
+          null,
+          "The frozen plan to compare against. Gantt Settings → Set Baseline fills all three."
+        ),
         createTaskEditorField("Baseline Finish", "baseline_end_date", "date", task.baseline_end_date || ""),
         createTaskEditorField("Baseline Duration", "baseline_duration_days", "number", task.baseline_duration_days ?? "")
       ];
@@ -9674,7 +10051,15 @@
       } else {
         scheduleFields.push(
           createTaskEditorField("Start", "start_date", "date", task.start_date),
-          createTaskEditorField("Finish", "end_date", "date", task.end_date),
+          createTaskEditorField(
+            "Finish",
+            "end_date",
+            "date",
+            task.end_date,
+            null,
+            null,
+            "Inclusive calendar days — weekends count."
+          ),
           createTaskEditorField("Duration", "duration_days", "number", task.duration_days),
           createTaskEditorField("Milestone", "milestone", "checkbox", task.milestone)
         );
@@ -9682,7 +10067,15 @@
 
       if (!task._isGroup) {
         ownershipFields.push(
-          createTaskEditorField("Resources", "resources", "text", formatTableValue(getTaskResources(task), "resources"), null, renderResourceTags(getTaskResources(task)))
+          createTaskEditorField(
+            "Resources",
+            "resources",
+            "text",
+            formatTableValue(getTaskResources(task), "resources"),
+            null,
+            renderResourceTags(getTaskResources(task)),
+            "Comma-separated names. Drives Board filters, Timeline lanes, and Dashboard load."
+          )
         );
       }
 
@@ -9702,7 +10095,8 @@
         const computedComplete = getTaskPercentComplete(task);
 
         summary.className = "computed-summary";
-        summary.textContent = `Leaf tasks: ${leafTasks.length} | Weighted Complete: ${computedComplete}%`;
+        summary.textContent = `Leaf tasks: ${leafTasks.length} | Weighted Complete: ${computedComplete}%`
+          + " — calculated from the tasks beneath this one.";
         body.append(summary);
       }
 
@@ -9776,7 +10170,7 @@
       return field;
     }
 
-    function createTaskEditorField(labelText, fieldName, type, value, options = null, helper = null) {
+    function createTaskEditorField(labelText, fieldName, type, value, options = null, helper = null, hint = "") {
       const field = document.createElement("div");
       const label = document.createElement("label");
       let input;
@@ -9809,6 +10203,11 @@
         row.className = "checkbox-row";
         row.append(input, document.createTextNode("Milestone task"));
         field.append(label, row);
+
+        if (hint) {
+          field.append(createEditorHelper(hint));
+        }
+
         return field;
       } else {
         input = document.createElement("input");
@@ -9829,7 +10228,19 @@
         field.append(helper);
       }
 
+      if (hint) {
+        field.append(createEditorHelper(hint));
+      }
+
       return field;
+    }
+
+    function createEditorHelper(text) {
+      const helper = document.createElement("p");
+
+      helper.className = "task-editor-helper";
+      helper.textContent = text;
+      return helper;
     }
 
     function createPercentCompleteField(percentComplete) {
@@ -9909,6 +10320,26 @@
           }
         };
 
+        const syncStatusFromPercent = () => {
+          const percent = Math.min(100, Math.max(0, parsePercentValue(percentInput.value)));
+          const currentStatus = normalizeStatusValue(statusInput.value) || "not_started";
+
+          // Leave cancelled alone; otherwise derive status from the slider.
+          if (currentStatus === "cancelled") {
+            return;
+          }
+
+          if (percent >= 100) {
+            statusInput.value = "completed";
+          } else if (percent <= 0) {
+            if (currentStatus === "completed" || currentStatus === "in_progress") {
+              statusInput.value = "not_started";
+            }
+          } else if (currentStatus === "not_started" || currentStatus === "completed") {
+            statusInput.value = "in_progress";
+          }
+        };
+
         statusInput.addEventListener("change", () => {
           const nextStatus = normalizeStatusValue(statusInput.value);
 
@@ -9918,6 +10349,9 @@
             setPercentComplete(100);
           }
         });
+
+        percentInput.addEventListener("input", syncStatusFromPercent);
+        percentInput.addEventListener("change", syncStatusFromPercent);
       }
 
       if (!startInput || !endInput || !durationInput) {
@@ -9977,11 +10411,23 @@
       nextTask.task_status = normalizeStatusValue(nextTask.task_status) || "not_started";
       nextTask.constraint_type = normalizeConstraintTypeValue(nextTask.constraint_type);
 
-      if (!nextTask._isGroup) {
-        if (nextTask.task_status === "not_started") {
-          nextTask.percent_complete = 0;
-        } else if (nextTask.task_status === "completed") {
+      // Keep status and % Complete aligned.
+      // Completed forces 100%. If Not Started but % > 0, promote status instead of wiping %.
+      if (!nextTask._isGroup && nextTask.task_status !== "cancelled") {
+        const percent = parsePercentValue(nextTask.percent_complete);
+
+        if (nextTask.task_status === "completed") {
           nextTask.percent_complete = 100;
+        } else if (nextTask.task_status === "not_started") {
+          if (percent > 0) {
+            nextTask.percent_complete = percent >= 100 ? 100 : percent;
+            nextTask.task_status = percent >= 100 ? "completed" : "in_progress";
+          } else {
+            nextTask.percent_complete = 0;
+          }
+        } else if (percent >= 100) {
+          nextTask.percent_complete = 100;
+          nextTask.task_status = "completed";
         }
       }
 
@@ -10030,6 +10476,7 @@
 
       Object.assign(task, nextTask);
       state.project.tasks = buildTree(state.project.tasks);
+      state.ui.selectedTaskId = task.task_id;
       markProjectDirty();
       closeTaskEditor();
       renderCurrentView();
@@ -10091,6 +10538,145 @@
 
     function findTaskById(taskId) {
       return state.project.tasks.find((task) => task.task_id === taskId);
+    }
+
+    function syncTaskStatusWithPercent(task, percent) {
+      const status = normalizeStatusValue(task.task_status) || "not_started";
+
+      if (status === "cancelled") {
+        return;
+      }
+
+      if (percent >= 100) {
+        task.task_status = "completed";
+      } else if (percent <= 0) {
+        if (status === "completed" || status === "in_progress") {
+          task.task_status = "not_started";
+        }
+      } else if (status === "not_started" || status === "completed") {
+        task.task_status = "in_progress";
+      }
+    }
+
+    async function applyTaskPercentComplete(taskId, rawValue) {
+      const task = findTaskById(taskId);
+
+      if (!task || task._isGroup) {
+        return false;
+      }
+
+      const percent = Math.min(100, Math.max(0, parsePercentValue(rawValue)));
+      const previousPercent = parsePercentValue(task.percent_complete);
+      const previousStatus = task.task_status;
+
+      task.percent_complete = percent;
+      syncTaskStatusWithPercent(task, percent);
+
+      if (previousPercent === percent && previousStatus === task.task_status) {
+        renderCurrentView();
+        return true;
+      }
+
+      state.project.tasks = buildTree(state.project.tasks);
+      markProjectDirty();
+      renderCurrentView();
+
+      await persistCurrentProjectChange(
+        "Complete % saved to CSV.",
+        "Complete % updated. Use Save or Save As to write the CSV.",
+        "Complete % updated, but could not write the CSV file."
+      );
+      return true;
+    }
+
+    function wirePercentCompleteCell(element, task) {
+      if (task._isGroup) {
+        element.classList.add("is-percent-readonly");
+        element.title = "Group Complete% is calculated from leaf tasks";
+        element.addEventListener("click", (event) => {
+          event.stopPropagation();
+          showToast("Edit Complete% on leaf tasks. Group % is calculated automatically.", "info");
+        });
+        return;
+      }
+
+      element.classList.add("is-percent-editable");
+      element.title = "Click to edit Complete%";
+      element.addEventListener("click", (event) => {
+        event.stopPropagation();
+        beginPercentCompleteInlineEdit(element, task);
+      });
+      element.addEventListener("dblclick", (event) => {
+        event.stopPropagation();
+      });
+    }
+
+    function beginPercentCompleteInlineEdit(element, task) {
+      if (element.querySelector(".percent-inline-input")) {
+        return;
+      }
+
+      const currentValue = parsePercentValue(task.percent_complete);
+      const input = document.createElement("input");
+      let committed = false;
+      let readyToCommit = false;
+
+      input.type = "number";
+      input.min = "0";
+      input.max = "100";
+      input.step = "1";
+      input.className = "percent-inline-input";
+      input.value = String(currentValue);
+      input.setAttribute("aria-label", `Complete percent for ${task.task_name || task.task_id}`);
+      element.replaceChildren(input);
+
+      const commit = async () => {
+        if (committed) {
+          return;
+        }
+
+        committed = true;
+        await applyTaskPercentComplete(task.task_id, input.value);
+      };
+
+      const cancel = () => {
+        if (committed) {
+          return;
+        }
+
+        committed = true;
+        element.textContent = `${getTaskPercentComplete(task)}%`;
+      };
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          readyToCommit = true;
+          input.blur();
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          cancel();
+        }
+      });
+      input.addEventListener("blur", () => {
+        // Ignore the blur that can fire while the editor is being opened.
+        if (!committed && readyToCommit) {
+          commit();
+        }
+      });
+      input.addEventListener("click", (event) => event.stopPropagation());
+      input.addEventListener("mousedown", (event) => event.stopPropagation());
+
+      // Focus after the opening click finishes so the browser doesn't immediately blur.
+      window.setTimeout(() => {
+        if (committed || !element.contains(input)) {
+          return;
+        }
+
+        readyToCommit = true;
+        input.focus();
+        input.select();
+      }, 0);
     }
 
     function formatTableValue(value, field) {
@@ -10263,14 +10849,15 @@
     }
 
     // Scales the active schedule chart so the entire project date range fits within the
-    // visible width of the right-hand scroll container. Picks the zoom level
-    // whose base px-per-day keeps labels readable, then derives the scale that
-    // collapses the full project into the viewport.
-    function fitScheduleToScreen() {
+    // visible width of the right-hand scroll container. Picks the finest zoom
+    // (day → week → month → …) that can still fit the whole project, then
+    // derives the scale that collapses the span into the viewport.
+    function fitScheduleToScreen(options = {}) {
+      const silent = Boolean(options.silent);
       const scroller = getActiveScheduleScroller();
 
       if (!scroller) {
-        return;
+        return false;
       }
 
       const displayTasks = getActiveScheduleRangeTasks();
@@ -10280,48 +10867,57 @@
       const viewLabel = state.ui.currentView === "timeline" ? "Timeline" : "Gantt";
 
       if (displayTasks.length === 0 || totalDays <= 0) {
-        showToast("Nothing to fit yet. Open a project first.", "warning");
-        return;
+        if (!silent) {
+          showToast("Nothing to fit yet. Open a project first.", "warning");
+        }
+        return false;
       }
 
       // Base px-per-day for each zoom tier (must stay in sync with getPxPerDay).
       const baseValues = { day: 44, week: 28, month: 14, quarter: 7, year: 3 };
-      // Coarse-to-fine order, used only when the current tier genuinely cannot
-      // fit the project even at the minimum scale (then we step up to a coarser tier).
-      const tiers = ["year", "quarter", "month", "week", "day"];
+      // Prefer the finest tier that still fits at a readable scale (not nearly flat).
+      const tiersFineToCoarse = ["day", "week", "month", "quarter", "year"];
+      const MIN_READABLE_SCALE = 0.22;
 
-      const currentZoom = state.ui.ganttZoom;
-      const currentBase = baseValues[currentZoom] ?? baseValues.week;
-      // Scale that collapses the whole project into the viewport at the current tier.
-      const idealScale = viewportWidth / (totalDays * currentBase);
+      let bestZoom = "year";
+      let bestScale = clampNumber(
+        viewportWidth / (totalDays * baseValues.year),
+        GANTT_SCALE_MIN,
+        GANTT_SCALE_MAX
+      );
+      let foundReadable = false;
 
-      let bestZoom = currentZoom;
-      let bestScale = clampNumber(idealScale, GANTT_SCALE_MIN, GANTT_SCALE_MAX);
-      let message = "";
+      for (const tier of tiersFineToCoarse) {
+        const rawScale = viewportWidth / (totalDays * baseValues[tier]);
 
-      if (idealScale >= GANTT_SCALE_MAX) {
-        // Project is short: even at 100% it does not fill the viewport. Keep the
-        // tier at full scale rather than inventing a wider-than-1 scale.
-        bestScale = GANTT_SCALE_MAX;
-        message = `${viewLabel} fit — 100% (${currentZoom}). Project is shorter than the view; staying at full scale.`;
-      } else if (idealScale > GANTT_SCALE_MIN) {
-        // Current tier fits cleanly. Just adjust the scale, keep the tier.
-        message = `${viewLabel} fit to screen — ${Math.round(bestScale * 100)}% (${currentZoom}).`;
-      } else {
-        // Current tier cannot fit even at the minimum scale. Step up to the
-        // coarsest tier that still fits, so the whole project stays visible.
-        for (const tier of tiers) {
-          const base = baseValues[tier];
-          const scale = clampNumber(viewportWidth / (totalDays * base), GANTT_SCALE_MIN, GANTT_SCALE_MAX);
+        if (rawScale < MIN_READABLE_SCALE) {
+          continue;
+        }
+
+        bestZoom = tier;
+        bestScale = clampNumber(rawScale, GANTT_SCALE_MIN, GANTT_SCALE_MAX);
+        foundReadable = true;
+        break;
+      }
+
+      // If no tier is comfortably readable, use the coarsest tier that still fits.
+      if (!foundReadable) {
+        for (const tier of ["year", "quarter", "month", "week", "day"]) {
+          const rawScale = viewportWidth / (totalDays * baseValues[tier]);
+
+          if (rawScale < GANTT_SCALE_MIN && tier !== "year") {
+            continue;
+          }
 
           bestZoom = tier;
-          bestScale = scale;
-          if (scale > GANTT_SCALE_MIN) {
-            break;
-          }
+          bestScale = clampNumber(rawScale, GANTT_SCALE_MIN, GANTT_SCALE_MAX);
+          break;
         }
-        message = `${viewLabel} fit to screen — ${Math.round(bestScale * 100)}% (${bestZoom}). Switched from ${currentZoom} so the whole project fits.`;
       }
+
+      const message = bestScale >= GANTT_SCALE_MAX
+        ? `${viewLabel} fit — 100% (${bestZoom}).`
+        : `${viewLabel} fit to screen — ${Math.round(bestScale * 100)}% (${bestZoom}).`;
 
       state.ui.ganttZoom = bestZoom;
       state.ui.zoom = bestZoom;
@@ -10335,7 +10931,31 @@
         fresh?.scrollTo({ left: 0, behavior: "auto" });
       });
 
-      showToast(message, "success");
+      if (!silent) {
+        showToast(message, "success");
+      }
+
+      return true;
+    }
+
+    function showProjectInFittedGanttView() {
+      state.ui.currentView = "gantt";
+      renderCurrentView();
+
+      // Wait for Gantt layout so the right-hand scroller has a real width.
+      const tryFit = (attempt = 0) => {
+        if (fitScheduleToScreen({ silent: true })) {
+          return;
+        }
+
+        if (attempt < 5) {
+          window.requestAnimationFrame(() => tryFit(attempt + 1));
+        }
+      };
+
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => tryFit(0));
+      });
     }
 
     function createGanttSettingsMenu() {
@@ -10597,6 +11217,7 @@
       const productValues = getUniqueProducts(state.project.tasks);
       const siteTagValues = getUniqueSiteTags(state.project.tasks);
       const sections = [
+        renderFilterNote("Filtered views keep each matching task's parent rows. Drag-to-reorder is disabled while any filter is active."),
         renderCheckboxFilterSection("Status", STATUS_OPTIONS, state.ui.filters.status, formatOptionLabel),
         renderCheckboxFilterSection("Resources", getUniqueResources(state.project.tasks), state.ui.filters.owner, (value) => value),
         ...(productValues.length ? [renderCheckboxFilterSection("Product", productValues, state.ui.filters.product, (value) => value)] : []),
@@ -10608,6 +11229,14 @@
       ];
 
       panel.replaceChildren(...sections);
+    }
+
+    function renderFilterNote(text) {
+      const note = document.createElement("p");
+
+      note.className = "filter-note";
+      note.textContent = text;
+      return note;
     }
 
     function renderCheckboxFilterSection(title, values, set, formatter) {

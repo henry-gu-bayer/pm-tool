@@ -1,7 +1,7 @@
 # Project Plan Viewer PDD
 
 Status: Shipped, continuous iteration  
-Document version: 20260827
+Document version: 20261216
 Product file: `project-plan-viewer.html`  
 Primary data format: CSV  
 Repository: https://github.com/henry-gu/pm-tool
@@ -401,6 +401,25 @@ Responsive requirements:
 - Gantt, Timeline, and Calendar toolbars must remain usable when the browser width shrinks.
 - Controls may wrap or horizontally scroll, but they must not clip important labels or become inaccessible.
 - Fixed-format UI elements must keep stable dimensions and avoid text overlap.
+
+### 12.1 Contextual Help
+
+The app explains itself in place rather than through a separate help screen. Guidance must be attached to the control it describes, stay visually subordinate to real data, and never block a workflow.
+
+Required behavior:
+
+- The no-project state explains the minimum required CSV columns, how saving differs by browser (write-in-place versus download), that no autosave exists, the main editing interactions, and the view shortcuts.
+- Task editor fields that behave non-obviously carry a one-line hint: `Level` (group versus leaf), `Status` (forces 0% or 100%), `Finish` (inclusive calendar days), `Resources` (drives Board, Timeline, and Dashboard grouping), `Predecessors` (may reschedule on save), `Successors` (export only), `Constrain Type` (reference only), and `Baseline Start`.
+- The filter panel states that filtered views retain parent rows and that drag-to-reorder is unavailable while a filter is active.
+- `Save` and `Save As` expose title text describing write-in-place versus download behavior.
+- Hints use a muted tone so they read as guidance, not validation errors. Validation messages continue to use warning and error styling.
+
+Layout rules:
+
+- A field carrying a hint must not shift its input out of alignment with neighbouring fields in the same grid.
+- Hint text must not introduce horizontal overflow in the task editor at any supported viewport width.
+
+Full end-user documentation lives in `project-plan-viewer-user-guide.md` and is not embedded in the app.
 
 ## 13. Technical Requirements
 

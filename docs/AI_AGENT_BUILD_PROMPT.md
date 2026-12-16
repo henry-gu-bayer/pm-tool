@@ -55,6 +55,7 @@ On first load or browser refresh:
 - If possible, discover CSV files in the current directory and let the user choose one.
 - Always provide Open CSV.
 - Empty state must include Open CSV and New Template.
+- Empty state must carry short orientation text: the minimum required CSV columns, how saving differs by browser (write-in-place versus download), that no autosave exists, the main editing interactions, and the view shortcuts.
 - Support startup URL loading with `?csv=<path-or-url>`.
 - Support `?view=<view-name>` after startup CSV loading for valid views.
 
@@ -247,6 +248,8 @@ Implement a filter panel with:
 
 Milestone Only means tasks where the parsed `Milestone` value is true.
 
+The filter panel states that filtered views retain parent rows and that drag-to-reorder is disabled while any filter is active.
+
 Close the filter panel automatically when switching views.
 
 ## Task Details And Editor
@@ -273,6 +276,7 @@ Task editor:
 - Allows editing task name, task level, status, completion, milestone, duration, start, finish, baseline fields, resources, product, site/tag, dependencies, successors, constraint, and notes when applicable.
 - Keeps current dates separate from baseline dates.
 - Marks project dirty after save.
+- Shows a one-line muted hint under fields whose behavior is not self-evident: Task Level, Status, Finish, Resources, Predecessors, Successors, Constrain Type, and Baseline Start. Hints must not shift their input out of line with neighbouring fields.
 
 ## Template Generator
 

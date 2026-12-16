@@ -30,6 +30,10 @@ LICENSE                           MIT License
 CONTRIBUTING.md                   Contribution guidelines
 SECURITY.md                       Security policy
 agents.md                         Instructions for AI coding agents
+project-plan-viewer-user-guide.md End-user guide
+contextual-help.test.mjs          Checks for the in-app help text
+gantt-pane-splitter.test.mjs      Checks for Gantt pane width helpers
+logic-fixes.test.mjs              Checks for parsing and rollup behavior
 docs/
   PROJECT_PLAN_VIEWER_PDD.md      Product design document and source of truth
   AI_AGENT_BUILD_PROMPT.md        Prompt for AI agents to rebuild the tool

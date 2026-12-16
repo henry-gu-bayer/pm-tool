@@ -11,7 +11,7 @@ This project is intentionally small and local-first. Keep changes aligned with t
 - AI rebuild prompt: `docs/AI_AGENT_BUILD_PROMPT.md`
 - Sample data: `Project Plan Template.csv` and `CutoverPlan_Template.csv`
 
-There is no build system, package manifest, automated test suite, or CI.
+There is no build system, package manifest, or CI. A few dependency-free Node scripts under `*.test.mjs` cover parsing, rollups, Gantt pane sizing, and the in-app help text.
 
 ## Before Making Changes
 
@@ -47,6 +47,9 @@ Before submitting code changes, run:
 sed -n '/<script type="module">/,/<\/script>/p' project-plan-viewer.html | sed '1d;$d' > /tmp/ppv-script.mjs
 node --check /tmp/ppv-script.mjs
 git diff --check
+node contextual-help.test.mjs
+node gantt-pane-splitter.test.mjs
+node logic-fixes.test.mjs
 ```
 
 For UI or behavior changes, also smoke test the affected views in a browser with at least one sample CSV:
